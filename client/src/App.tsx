@@ -1,6 +1,11 @@
+import { Outlet } from "react-router";
 import "./App.css";
 
 function App() {
-  return <div className="name"></div>;
+  return (
+    <main>
+      <Outlet />
+    </main>
+  );
 }
 export default App;
