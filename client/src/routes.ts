@@ -8,6 +8,7 @@ export const router = createBrowserRouter([
     Component: App,
     children: [
       {
+
         index: true,
         Component: Dashboard,
         loader: async () => await fetch("data.json").then((res) => res.json()),

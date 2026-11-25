@@ -3,3 +3,9 @@ export type sceneProps = {
   url: string;
   title: string;
 };
+
+export type CharacterProps = {
+  id: string;
+  name: string;
+  url: string;
+};

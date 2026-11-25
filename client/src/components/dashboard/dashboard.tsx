@@ -6,6 +6,7 @@ import clsx from "clsx";
 export function Dashboard() {
   // RECEIVES PROPS FROM LOADER
   const scenes: sceneProps[] = useLoaderData();
+
   return (
     <section className={styles.base}>
       <div className="container">
