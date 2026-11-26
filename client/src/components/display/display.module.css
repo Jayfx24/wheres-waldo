@@ -1,9 +1,26 @@
+.base {
+    position: relative;
+}
+
 .scene {
     width: 100%;
     height: 100%;
     object-fit: contain;
 }
 
+
+.circle {
+    position: absolute;
+    left: var(--pos-x);
+    top: var(--pos-y);
+    width: 50px;
+    height: 50px;
+    /* transform: translate(50%, 50%); */
+   
+    border: 5px solid red;
+    border-radius: 50%;
+
+}
 
 @media (max-width:480px) {
     .scene {

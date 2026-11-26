@@ -5,17 +5,26 @@ import { useRef, useState } from "react";
 
 export function Display() {
   const [rect, setRect] = useState<DOMRect | null>(null);
+  const [targetCoordinate, setTargetCoordinate] = useState({ x: 0, y: 0 });
   const location = useLocation();
   const scene = location.state?.scene as sceneProps | undefined;
   const sceneRef = useRef<HTMLImageElement | null>(null);
+  const targetRef = useRef<HTMLSpanElement | null>(null);
+  const targetWidth = 50
   // coordinate relative to the image
   const handleCoordinate = (e: React.MouseEvent<HTMLImageElement>) => {
     console.log(rect);
 
     if (!rect) throw new Error("bounding cors needed");
 
-    console.log("coordinateX:", e.clientX - rect.x);
-    console.log("coordinateY:", e.clientY - rect.y);
+    const x = e.clientX - rect.x;
+    const y = e.clientY - rect.y;
+    
+    const centerX = x - targetWidth / 2
+    const centerY = y - targetWidth / 2
+
+    setTargetCoordinate({ x:centerX, y:centerY });
+
     return;
   };
 
@@ -26,16 +35,26 @@ export function Display() {
   };
 
   return (
-    <section className="display ">
-      <div className="px-4 py-4">
-        <img
-          src={scene?.url}
-          alt={scene?.title}
-          className={styles.scene}
-          onClick={handleCoordinate}
-          onClickCapture={boundingBox}
-          ref={sceneRef}
-        />
+    <section>
+      <div className={styles.base}>
+        <span
+          className={styles.circle}
+          ref={targetRef}
+          style={{
+            left: targetCoordinate.x,
+            top: targetCoordinate.y,
+          }}
+        ></span>
+        <div className="">
+          <img
+            src={scene?.url}
+            alt={scene?.title}
+            className={styles.scene}
+            onClick={handleCoordinate}
+            onClickCapture={boundingBox}
+            ref={sceneRef}
+          />
+        </div>
       </div>
     </section>
   );
