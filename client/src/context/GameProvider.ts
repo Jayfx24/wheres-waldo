@@ -5,11 +5,13 @@ export type GameContextProps = {
   isActive: boolean;
   setIsActive: React.Dispatch<React.SetStateAction<boolean>>;
   setCharacters: React.Dispatch<React.SetStateAction<CharacterProps[]>>;
+  characters: CharacterProps[];
 };
 export const GameContext = createContext<GameContextProps | null>({
   isActive: false,
   setIsActive: () => {},
   setCharacters: () => {},
+  characters: [],
 });
 
 export function useGame() {

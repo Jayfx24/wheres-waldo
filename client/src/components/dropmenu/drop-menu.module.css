@@ -1,0 +1,12 @@
+.base {
+    position: absolute;
+    width: 150px;
+    min-height: 100px;
+    /* background-color: red; */
+    background: white;
+    
+}
+
+button{
+    width: 100%;
+}
