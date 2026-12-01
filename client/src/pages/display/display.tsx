@@ -1,7 +1,7 @@
 import { useLocation } from "react-router";
 import type { sceneProps } from "../../types";
 import styles from "./display.module.css";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { DropMenu } from "../../components/dropmenu/drop-menu";
 
 export function Display() {
@@ -24,19 +24,32 @@ export function Display() {
     const x = e.clientX - rect.x;
     const y = e.clientY - rect.y;
 
-    const centerX = x - circleSize / 2;
-    const centerY = y - circleSize / 2;
+    const circleX = x - circleSize / 2;
+    const circleY = y - circleSize / 2;
 
-    const targetX = x + circleSize / 2;
-    const targetY = y + circleSize / 5;
+    console.log("Center X:", circleX);
+    console.log("Center Y:", circleY);
+    const dropMenuX = x + circleSize / 2;
+    const dropMenuY = y + circleSize / 5;
 
-    setTargetCoordinate({ x: centerX, y: centerY });
+    setTargetCoordinate({ x: circleX, y: circleY });
 
-    const circleCoordinate = targetRef.current?.getBoundingClientRect();
+    const circleCoordinate = targetRef.current;
     if (circleCoordinate) {
+      const border = parseFloat(getComputedStyle(circleCoordinate).borderWidth);
+      console.log(border, circleCoordinate);
+      const innerRange = (circleSize - border * 2) / 2;
+
+      const distanceX = x - circleX;
+      const distanceY = y - circleY;
+
+      const isInside = distanceX ** 2 + distanceY ** 2 <= innerRange ** 2;
+      const normalizedX = x / rect.width;
+      const normalizedY = y / rect.height;
+      console.log("normalize:", x, rect.width, " x=", normalizedX, "y=",normalizedY);
     }
     // TODO: if too close to the edge of the screen flip the x-cor of the dropdown
-    setDropMenuCoordinate({ x: targetX, y: targetY });
+    setDropMenuCoordinate({ x: dropMenuX, y: dropMenuY });
     setVisibility(true);
 
     return;
@@ -45,11 +58,16 @@ export function Display() {
   const onConfirm = () => {
     // if the coors === recorded on server
   };
+
+  // useEffect(() => {
   const boundingBox = () => {
     if (sceneRef.current) {
       setRect(sceneRef.current.getBoundingClientRect());
     }
   };
+
+  //   boundingBox();
+  // }, []);
 
   return (
     <section>
