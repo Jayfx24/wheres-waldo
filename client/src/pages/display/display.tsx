@@ -14,7 +14,6 @@ export function Display() {
   const scene = location.state?.scene as sceneProps | undefined;
   const sceneRef = useRef<HTMLImageElement | null>(null);
   const targetRef = useRef<HTMLSpanElement | null>(null);
-  const circleSize = 50;
 
   // coordinate relative to the image
   const handleCoordinate = (e: React.MouseEvent<HTMLImageElement>) => {
@@ -22,77 +21,58 @@ export function Display() {
 
     if (!rect) throw new Error("bounding cors needed");
 
+    const targetCircle = targetRef.current;
+    const scene = sceneRef.current;
+
+    if (!targetCircle || !scene) return;
     const x = e.clientX - rect.x;
     const y = e.clientY - rect.y;
 
-    const circleX = x - circleSize / 2;
-    const circleY = y - circleSize / 2;
+    const circleStyle = getComputedStyle(targetCircle);
+    const sceneStyle = getComputedStyle(scene);
 
+    const sceneWidth = rect.width;
+    const circleWidth = parseFloat(circleStyle.width);
     // normalize db
-    const targetX = 612 / rect.width;
-    const targetY = 190 / rect.width;
+
+    const targetX = 0.5292096219931272;
+    const targetY = 0.15893470790378006;
 
     // normalize click
     const normalizedX = x / rect.width;
     const normalizedY = y / rect.width;
 
-    console.log("normalized X:", normalizedX, x);
-    console.log("normalized Y:", normalizedY, y);
-    const dropMenuX = x + circleSize / 2;
-    const dropMenuY = y + circleSize / 5;
+    const circleX = x - circleWidth / 2;
+    const circleY = y - circleWidth / 2;
+
+    const dropMenuX = x + circleWidth / 2;
+    const dropMenuY = y + circleWidth / 5;
 
     setTargetCoordinate({ x: circleX, y: circleY });
 
-    const targetCircle = targetRef.current;
-    const scene = sceneRef.current;
-    if (targetCircle && scene) {
-      const circleStyle = getComputedStyle(targetCircle);
-      const sceneStyle = getComputedStyle(scene);
+    const border = parseFloat(circleStyle.borderWidth);
+    const radius = (circleWidth - border * 2) / 2;
+    const normalizeRadius = radius / sceneWidth;
 
-      const sceneWidth = rect.width;
+    // subtract user x,y from db x,y, get he hypo and compare
+    const a = normalizedX - targetX;
+    const b = normalizedY - targetY;
 
-      // normalize circle
-      const normalizeCircle = parseFloat(circleStyle.width) / sceneWidth;
+    const distance = Math.hypot(a, b);
+    const withInRange = distance <= normalizeRadius;
 
-      // normalize border
-      const border = parseFloat(circleStyle.borderWidth);
+    console.log(withInRange);
 
-      // const radius = (circleSize - border * 2) / 2;
-      const normalizeCircleBorder = border / sceneWidth;
-      const normalizeRadius = (normalizeCircle - normalizeCircleBorder * 2) / 2;
-      console.log(normalizeCircle, normalizeRadius);
+    console.log(
+      "normalize:",
+      x,
+      rect.width,
+      " x=",
+      normalizedX,
+      "y=",
+      normalizedY,
+    );
 
-      // subtract user x,y from db x,y, get he hypo and compare
-      const a = normalizedX - targetX;
-      const b = normalizedY - targetY;
-
-      const distance = Math.hypot(a, b);
-      const withInRange = distance <= normalizeRadius;
-      console.log("distance", distance);
-      console.log({
-        normalizedX,
-        normalizedY,
-        targetX,
-        targetY,
-        a,
-        b,
-        distance,
-        normalizeRadius,
-        withinRange: distance <= normalizeRadius,
-      });
-
-      console.log(withInRange);
-
-      console.log(
-        "normalize:",
-        x,
-        rect.width,
-        " x=",
-        normalizedX,
-        "y=",
-        normalizedY,
-      );
-    }
     // TODO: if too close to the edge of the screen flip the x-cor of the dropdown
     setDropMenuCoordinate({ x: dropMenuX, y: dropMenuY });
     setVisibility(true);
