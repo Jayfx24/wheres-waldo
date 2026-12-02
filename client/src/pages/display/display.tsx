@@ -15,6 +15,7 @@ export function Display() {
   const sceneRef = useRef<HTMLImageElement | null>(null);
   const targetRef = useRef<HTMLSpanElement | null>(null);
   const circleSize = 50;
+
   // coordinate relative to the image
   const handleCoordinate = (e: React.MouseEvent<HTMLImageElement>) => {
     console.log(rect);
@@ -27,26 +28,70 @@ export function Display() {
     const circleX = x - circleSize / 2;
     const circleY = y - circleSize / 2;
 
-    console.log("Center X:", circleX);
-    console.log("Center Y:", circleY);
+    // normalize db
+    const targetX = 612 / rect.width;
+    const targetY = 190 / rect.width;
+
+    // normalize click
+    const normalizedX = x / rect.width;
+    const normalizedY = y / rect.width;
+
+    console.log("normalized X:", normalizedX, x);
+    console.log("normalized Y:", normalizedY, y);
     const dropMenuX = x + circleSize / 2;
     const dropMenuY = y + circleSize / 5;
 
     setTargetCoordinate({ x: circleX, y: circleY });
 
-    const circleCoordinate = targetRef.current;
-    if (circleCoordinate) {
-      const border = parseFloat(getComputedStyle(circleCoordinate).borderWidth);
-      console.log(border, circleCoordinate);
-      const innerRange = (circleSize - border * 2) / 2;
+    const targetCircle = targetRef.current;
+    const scene = sceneRef.current;
+    if (targetCircle && scene) {
+      const circleStyle = getComputedStyle(targetCircle);
+      const sceneStyle = getComputedStyle(scene);
 
-      const distanceX = x - circleX;
-      const distanceY = y - circleY;
+      const sceneWidth = rect.width;
 
-      const isInside = distanceX ** 2 + distanceY ** 2 <= innerRange ** 2;
-      const normalizedX = x / rect.width;
-      const normalizedY = y / rect.height;
-      console.log("normalize:", x, rect.width, " x=", normalizedX, "y=",normalizedY);
+      // normalize circle
+      const normalizeCircle = parseFloat(circleStyle.width) / sceneWidth;
+
+      // normalize border
+      const border = parseFloat(circleStyle.borderWidth);
+
+      // const radius = (circleSize - border * 2) / 2;
+      const normalizeCircleBorder = border / sceneWidth;
+      const normalizeRadius = (normalizeCircle - normalizeCircleBorder * 2) / 2;
+      console.log(normalizeCircle, normalizeRadius);
+
+      // subtract user x,y from db x,y, get he hypo and compare
+      const a = normalizedX - targetX;
+      const b = normalizedY - targetY;
+
+      const distance = Math.hypot(a, b);
+      const withInRange = distance <= normalizeRadius;
+      console.log("distance", distance);
+      console.log({
+        normalizedX,
+        normalizedY,
+        targetX,
+        targetY,
+        a,
+        b,
+        distance,
+        normalizeRadius,
+        withinRange: distance <= normalizeRadius,
+      });
+
+      console.log(withInRange);
+
+      console.log(
+        "normalize:",
+        x,
+        rect.width,
+        " x=",
+        normalizedX,
+        "y=",
+        normalizedY,
+      );
     }
     // TODO: if too close to the edge of the screen flip the x-cor of the dropdown
     setDropMenuCoordinate({ x: dropMenuX, y: dropMenuY });
