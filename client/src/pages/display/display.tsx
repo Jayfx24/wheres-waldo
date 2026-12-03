@@ -3,12 +3,18 @@ import type { sceneProps } from "../../types";
 import styles from "./display.module.css";
 import { useEffect, useRef, useState } from "react";
 import { DropMenu } from "../../components/dropmenu/drop-menu";
+import { service } from "../../service";
 
 export function Display() {
   const [rect, setRect] = useState<DOMRect | null>(null);
   const [targetCoordinate, setTargetCoordinate] = useState({ x: 0, y: 0 });
   const [dropMenuCoordinate, setDropMenuCoordinate] = useState({ x: 0, y: 0 });
   const [visibility, setVisibility] = useState(false);
+  const [normalizedCoordinate, setNormalizedCoordinates] = useState({
+    normalizedX: 0,
+    normalizedY: 0,
+    normalizedRadius: 0,
+  });
 
   const location = useLocation();
   const scene = location.state?.scene as sceneProps | undefined;
@@ -24,6 +30,7 @@ export function Display() {
     const targetCircle = targetRef.current;
     const scene = sceneRef.current;
 
+    console.log(targetCircle, scene);
     if (!targetCircle || !scene) return;
     const x = e.clientX - rect.x;
     const y = e.clientY - rect.y;
@@ -52,14 +59,17 @@ export function Display() {
 
     const border = parseFloat(circleStyle.borderWidth);
     const radius = (circleWidth - border * 2) / 2;
-    const normalizeRadius = radius / sceneWidth;
+    const normalizedRadius = radius / sceneWidth;
 
+    //
+    setNormalizedCoordinates({ normalizedX, normalizedY, normalizedRadius });
     // subtract user x,y from db x,y, get he hypo and compare
+    // move below to server
     const a = normalizedX - targetX;
     const b = normalizedY - targetY;
 
     const distance = Math.hypot(a, b);
-    const withInRange = distance <= normalizeRadius;
+    const withInRange = distance <= normalizedRadius;
 
     console.log(withInRange);
 
@@ -75,19 +85,23 @@ export function Display() {
 
     // TODO: if too close to the edge of the screen flip the x-cor of the dropdown
     setDropMenuCoordinate({ x: dropMenuX, y: dropMenuY });
-    setVisibility(true);
 
     return;
   };
 
-  const onConfirm = () => {
-    // if the coors === recorded on server
+  const onConfirm = async (characterId: string) => {
+    // const response = await service.confirmSelection({
+    //   ...normalizedCoordinate,
+    //   characterId,
+    // });
+    return console.log({ ...normalizedCoordinate, characterId });
   };
 
   // useEffect(() => {
   const boundingBox = () => {
     if (sceneRef.current) {
       setRect(sceneRef.current.getBoundingClientRect());
+      setVisibility(true);
     }
   };
 
@@ -107,7 +121,12 @@ export function Display() {
                 top: targetCoordinate.y,
               }}
             ></span>
-            {<DropMenu positioning={dropMenuCoordinate} />}
+            {
+              <DropMenu
+                positioning={dropMenuCoordinate}
+                onConfirm={onConfirm}
+              />
+            }
           </div>
         )}
         <div className="">

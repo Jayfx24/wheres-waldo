@@ -3,8 +3,9 @@ import styles from "./drop-menu.module.css";
 
 type DropMenuProps = {
   positioning: { x: number; y: number };
+  onConfirm: (characterId: string) => void;
 };
-export function DropMenu({ positioning }: DropMenuProps) {
+export function DropMenu({ positioning, onConfirm }: DropMenuProps) {
   const { characters } = useGame();
   return (
     <div
@@ -18,7 +19,7 @@ export function DropMenu({ positioning }: DropMenuProps) {
       <ul id="characters">
         {characters.map((x) => (
           <li value="" key={x.id}>
-            <button>{x.name}</button>
+            <button onClick={() => onConfirm(x.id)}>{x.name}</button>
           </li>
         ))}
       </ul>
