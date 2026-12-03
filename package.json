@@ -18,5 +18,8 @@
   "workspaces": [
     "client",
     "server"
-  ]
+  ],
+  "dependencies": {
+    "lucide-react": "^1.87.0"
+  }
 }

@@ -1,20 +1,31 @@
 import { useLocation } from "react-router";
-import type { sceneProps } from "../../types";
+import { type CharacterProps, type sceneProps } from "../../types";
 import styles from "./display.module.css";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { DropMenu } from "../../components/dropmenu/drop-menu";
-import { service } from "../../service";
+import { useGame } from "../../context/GameProvider";
+import { Pin } from "lucide-react";
+
+type Coordinate = { x: number; y: number };
 
 export function Display() {
   const [rect, setRect] = useState<DOMRect | null>(null);
   const [targetCoordinate, setTargetCoordinate] = useState({ x: 0, y: 0 });
   const [dropMenuCoordinate, setDropMenuCoordinate] = useState({ x: 0, y: 0 });
+  const [clickCoordinate, setClickCoordinate] = useState({ x: 0, y: 0 });
   const [visibility, setVisibility] = useState(false);
+  const [selectedCharacters, setSelectedCharacters] = useState<
+    {
+      id: CharacterProps["id"];
+      coordinate: Coordinate;
+    }[]
+  >([]);
   const [normalizedCoordinate, setNormalizedCoordinates] = useState({
     normalizedX: 0,
     normalizedY: 0,
     normalizedRadius: 0,
   });
+  const { characters } = useGame();
 
   const location = useLocation();
   const scene = location.state?.scene as sceneProps | undefined;
@@ -42,8 +53,8 @@ export function Display() {
     const circleWidth = parseFloat(circleStyle.width);
     // normalize db
 
-    const targetX = 0.5292096219931272;
-    const targetY = 0.15893470790378006;
+    // const targetX = 0.5292096219931272;
+    // const targetY = 0.15893470790378006;
 
     // normalize click
     const normalizedX = x / rect.width;
@@ -55,6 +66,7 @@ export function Display() {
     const dropMenuX = x + circleWidth / 2;
     const dropMenuY = y + circleWidth / 5;
 
+    setClickCoordinate({x,y})
     setTargetCoordinate({ x: circleX, y: circleY });
 
     const border = parseFloat(circleStyle.borderWidth);
@@ -65,23 +77,23 @@ export function Display() {
     setNormalizedCoordinates({ normalizedX, normalizedY, normalizedRadius });
     // subtract user x,y from db x,y, get he hypo and compare
     // move below to server
-    const a = normalizedX - targetX;
-    const b = normalizedY - targetY;
+    // const a = normalizedX - targetX;
+    // const b = normalizedY - targetY;
 
-    const distance = Math.hypot(a, b);
-    const withInRange = distance <= normalizedRadius;
+    // const distance = Math.hypot(a, b);
+    // const withInRange = distance <= normalizedRadius;
 
-    console.log(withInRange);
+    // console.log(withInRange);
 
-    console.log(
-      "normalize:",
-      x,
-      rect.width,
-      " x=",
-      normalizedX,
-      "y=",
-      normalizedY,
-    );
+    // console.log(
+    //   "normalize:",
+    //   x,
+    //   rect.width,
+    //   " x=",
+    //   normalizedX,
+    //   "y=",
+    //   normalizedY,
+    // );
 
     // TODO: if too close to the edge of the screen flip the x-cor of the dropdown
     setDropMenuCoordinate({ x: dropMenuX, y: dropMenuY });
@@ -89,16 +101,47 @@ export function Display() {
     return;
   };
 
-  const onConfirm = async (characterId: string) => {
+  const onConfirm = async (characterId: CharacterProps["id"]) => {
+    // normalize db
+    if (!rect) return;
+
+    const targetX = 0.5292096219931272;
+    const targetY = 0.15893470790378006;
+
+    const { normalizedX, normalizedY, normalizedRadius } = normalizedCoordinate;
+    const a = normalizedX - targetX;
+    const b = normalizedY - targetY;
+
+    const distance = Math.hypot(a, b);
+    const withInRange = distance <= normalizedRadius;
+
+    console.log(withInRange);
+    if (withInRange) {
+      setSelectedCharacters((prev) => [
+        ...prev,
+        {
+          id: characterId,
+          coordinate: {
+            x:clickCoordinate.x,
+            y: clickCoordinate.y,
+          },
+        },
+      ]);
+
+      setVisibility(false)
+    }
     // const response = await service.confirmSelection({
     //   ...normalizedCoordinate,
     //   characterId,
     // });
+
+    //
     return console.log({ ...normalizedCoordinate, characterId });
   };
 
   // useEffect(() => {
   const boundingBox = () => {
+    console.log("clicked");
     if (sceneRef.current) {
       setRect(sceneRef.current.getBoundingClientRect());
       setVisibility(true);
@@ -129,6 +172,7 @@ export function Display() {
             }
           </div>
         )}
+
         <div className="">
           <img
             src={scene?.url}
@@ -138,6 +182,31 @@ export function Display() {
             onClickCapture={boundingBox}
             ref={sceneRef}
           />
+        </div>
+        <div className="pins" style={{}}>
+          {characters.map((c) => {
+            const selected = selectedCharacters.find(
+              (character) => character.id == c.id,
+            );
+
+            if (selected) {
+              return (
+                <span
+                  key={c.id}
+                  id={c.id}
+                  style={{
+                    position: "absolute",
+                    left: selected.coordinate.x,
+                    top: selected.coordinate.y,
+                  }}
+                >
+                  <Pin size={16} fill="red"/>
+                </span>
+              );
+            }
+
+            return <Pin key={c.id} id={c.id} className="hide" />;
+          })}
         </div>
       </div>
     </section>
