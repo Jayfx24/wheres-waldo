@@ -6,7 +6,9 @@ type DropMenuProps = {
   onConfirm: (characterId: string) => void;
 };
 export function DropMenu({ positioning, onConfirm }: DropMenuProps) {
-  const { characters } = useGame();
+  const { characters, selectedCharacters } = useGame();
+  const selectedMap = new Map(selectedCharacters.map((c) => [c.id, c]));
+
   return (
     <div
       className={styles.base}
@@ -17,11 +19,15 @@ export function DropMenu({ positioning, onConfirm }: DropMenuProps) {
     >
       <span>Select your char</span>
       <ul id="characters">
-        {characters.map((x) => (
-          <li value="" key={x.id}>
-            <button onClick={() => onConfirm(x.id)}>{x.name}</button>
-          </li>
-        ))}
+        {characters.map((x) => {
+          return (
+            !selectedMap.has(x.id) && (
+              <li value="" key={x.id}>
+                <button onClick={() => onConfirm(x.id)}>{x.name}</button>
+              </li>
+            )
+          );
+        })}
       </ul>
     </div>
   );

@@ -1,0 +1,21 @@
+
+
+.avatarWrapper{
+    position: relative;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    padding: 0.25rem;
+}
+.selected{
+    border-color: green;
+
+}
+
+.selected::before{
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: gray;
+    opacity: 0.2;
+    border-radius: 50%;
+}
