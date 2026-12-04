@@ -9,3 +9,10 @@ export type CharacterProps = {
   name: string;
   url: string;
 };
+
+export type SelectedCharactersProps = {
+  id: CharacterProps["id"];
+  coordinate: Coordinate;
+}[];
+
+export type Coordinate = { x: number; y: number };

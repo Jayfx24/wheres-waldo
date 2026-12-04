@@ -4,33 +4,29 @@ import styles from "./display.module.css";
 import { useRef, useState } from "react";
 import { DropMenu } from "../../components/dropmenu/drop-menu";
 import { useGame } from "../../context/GameProvider";
-import { Pin } from "lucide-react";
+import { MapPin } from "lucide-react";
 
-type Coordinate = { x: number; y: number };
 
+
+// BUG: Upon refresh it loses data in useLocation
 export function Display() {
   const [rect, setRect] = useState<DOMRect | null>(null);
   const [targetCoordinate, setTargetCoordinate] = useState({ x: 0, y: 0 });
   const [dropMenuCoordinate, setDropMenuCoordinate] = useState({ x: 0, y: 0 });
   const [clickCoordinate, setClickCoordinate] = useState({ x: 0, y: 0 });
   const [visibility, setVisibility] = useState(false);
-  const [selectedCharacters, setSelectedCharacters] = useState<
-    {
-      id: CharacterProps["id"];
-      coordinate: Coordinate;
-    }[]
-  >([]);
   const [normalizedCoordinate, setNormalizedCoordinates] = useState({
     normalizedX: 0,
     normalizedY: 0,
     normalizedRadius: 0,
   });
-  const { characters } = useGame();
+  const { characters, selectedCharacters, setSelectedCharacters } = useGame();
 
   const location = useLocation();
   const scene = location.state?.scene as sceneProps | undefined;
   const sceneRef = useRef<HTMLImageElement | null>(null);
   const targetRef = useRef<HTMLSpanElement | null>(null);
+  const selectedMap = new Map(selectedCharacters.map((c) => [c.id, c]));
 
   // coordinate relative to the image
   const handleCoordinate = (e: React.MouseEvent<HTMLImageElement>) => {
@@ -66,13 +62,12 @@ export function Display() {
     const dropMenuX = x + circleWidth / 2;
     const dropMenuY = y + circleWidth / 5;
 
-    setClickCoordinate({x,y})
+    setClickCoordinate({ x, y });
     setTargetCoordinate({ x: circleX, y: circleY });
 
     const border = parseFloat(circleStyle.borderWidth);
     const radius = (circleWidth - border * 2) / 2;
     const normalizedRadius = radius / sceneWidth;
-
     //
     setNormalizedCoordinates({ normalizedX, normalizedY, normalizedRadius });
     // subtract user x,y from db x,y, get he hypo and compare
@@ -116,19 +111,19 @@ export function Display() {
     const withInRange = distance <= normalizedRadius;
 
     console.log(withInRange);
+    setVisibility(false);
+
     if (withInRange) {
       setSelectedCharacters((prev) => [
         ...prev,
         {
           id: characterId,
           coordinate: {
-            x:clickCoordinate.x,
+            x: clickCoordinate.x,
             y: clickCoordinate.y,
           },
         },
       ]);
-
-      setVisibility(false)
     }
     // const response = await service.confirmSelection({
     //   ...normalizedCoordinate,
@@ -185,9 +180,7 @@ export function Display() {
         </div>
         <div className="pins" style={{}}>
           {characters.map((c) => {
-            const selected = selectedCharacters.find(
-              (character) => character.id == c.id,
-            );
+            const selected = selectedMap.get(c.id);
 
             if (selected) {
               return (
@@ -200,12 +193,12 @@ export function Display() {
                     top: selected.coordinate.y,
                   }}
                 >
-                  <Pin size={16} fill="red"/>
+                  <MapPin size={16} fill="red" />
                 </span>
               );
             }
 
-            return <Pin key={c.id} id={c.id} className="hide" />;
+            return <MapPin key={c.id} id={c.id} className="hide" />;
           })}
         </div>
       </div>
