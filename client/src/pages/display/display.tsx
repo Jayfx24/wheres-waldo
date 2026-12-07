@@ -29,6 +29,7 @@ export function Display() {
   const selectedMap = new Map(selectedCharacters.map((c) => [c.id, c]));
 
   // coordinate relative to the image
+  // TODO: Mobile touch event instead of mouse
   const handleCoordinate = (e: React.MouseEvent<HTMLImageElement>) => {
     console.log(rect);
 
@@ -70,6 +71,7 @@ export function Display() {
     const normalizedRadius = radius / sceneWidth;
     //
     setNormalizedCoordinates({ normalizedX, normalizedY, normalizedRadius });
+    console.log({ normalizedX, normalizedY })
     // subtract user x,y from db x,y, get he hypo and compare
     // move below to server
     // const a = normalizedX - targetX;

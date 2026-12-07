@@ -1,0 +1,40 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Scene{
+  id Int @id @default(autoincrement()) 
+  imgUrl String @unique
+  title String @unique
+
+  character Character[]
+
+  
+
+}
+
+model Character{
+  id Int @id @default(autoincrement()) 
+  sceneId Int
+  name String @unique
+  imgUrl String
+  xCor Float
+  yCor  Float
+  
+  scene    Scene    @relation(fields: [sceneId], references: [id]) 
+
+  @@unique([sceneId,name])
+
+
+}
+
