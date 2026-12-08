@@ -17,9 +17,11 @@
   },
   "workspaces": [
     "client",
-    "server"
+    "server",
+    "packages/**/*"
   ],
   "dependencies": {
-    "lucide-react": "^1.87.0"
+    "lucide-react": "^1.87.0",
+    "zod": "^4.6.7"
   }
 }
