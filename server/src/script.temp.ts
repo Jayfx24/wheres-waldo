@@ -2,7 +2,8 @@ import { prisma } from "./lib/prisma.ts";
 
 async function main() {
   // Create a new user with a post
-  const scene = await prisma.scene.create({
+  
+  await prisma.scene.create({
     data: {
       title: "Space colony chaos",
       imgUrl:
@@ -46,7 +47,7 @@ async function main() {
       character: true,
     },
   });
-  console.log("Created user:", scene);
+
 
   // Fetch all users with their posts
   //   const allUsers = await prisma.user.findMany({
@@ -57,12 +58,14 @@ async function main() {
   //   console.log("All users:", JSON.stringify(allUsers, null, 2));
 }
 
-main()
-  .then(async () => {
-    await prisma.$disconnect();
-  })
-  .catch(async (e) => {
-    console.error(e);
-    await prisma.$disconnect();
-    process.exit(1);
-  });
+export async function seed (){
+  main()
+    .then(async () => {
+      await prisma.$disconnect();
+    })
+    .catch(async (e) => {
+      console.error(e);
+      await prisma.$disconnect();
+      process.exit(1);
+    });
+}

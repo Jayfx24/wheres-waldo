@@ -18,7 +18,7 @@ import { prisma } from "./lib/prisma.ts";
   return await prisma.character.findUnique({
     where: { id },
     select: {
-      id: true,
+     
       xCor: true,
       yCor: true,
     },

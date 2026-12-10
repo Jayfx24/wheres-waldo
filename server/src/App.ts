@@ -1,10 +1,12 @@
 import express, { type Express } from "express";
 import router from "./router.ts";
-
+import cors from "cors";
 const app: Express = express();
 
-app.use(router);
+// app.use(express.urlencoded({ extended: false }));
 
+app.use(cors());
+app.use("/api",router);
 
 app.listen(3000, (err) => {
   if (err) {
