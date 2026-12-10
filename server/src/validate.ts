@@ -4,10 +4,11 @@ import z from "zod";
 
 export function validate(schema: z.ZodType) {
   return (req: Request, res: Response, next: NextFunction) => {
+    
     try {
-      
+      const body = req.body
       const validatedBody = schema.parse(req.body);
-      console.log({validatedBody})
+      console.log({body,validatedBody})
       req.body = validatedBody as Request["body"];
 
       next();

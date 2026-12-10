@@ -6,8 +6,7 @@ import { DropMenu } from "../../components/dropmenu/drop-menu";
 import { useGame } from "../../context/GameProvider";
 import { MapPin } from "lucide-react";
 import type { CharacterPayload, ScenePayload } from "@waldo/shared";
-
-
+import { service } from "../../service";
 
 // BUG: Upon refresh it loses data in useLocation
 export function Display() {
@@ -24,7 +23,7 @@ export function Display() {
   const { characters, selectedCharacters, setSelectedCharacters } = useGame();
 
   const location = useLocation();
-  const scene = location.state?.scene as ScenePayload | undefined;
+  const scene = location.state?.scene as ScenePayload;
   const sceneRef = useRef<HTMLImageElement | null>(null);
   const targetRef = useRef<HTMLSpanElement | null>(null);
   const selectedMap = new Map(selectedCharacters.map((c) => [c.id, c]));
@@ -37,15 +36,12 @@ export function Display() {
     if (!rect) throw new Error("bounding cors needed");
 
     const targetCircle = targetRef.current;
-    const scene = sceneRef.current;
 
-    console.log(targetCircle, scene);
     if (!targetCircle || !scene) return;
     const x = e.clientX - rect.x;
     const y = e.clientY - rect.y;
 
     const circleStyle = getComputedStyle(targetCircle);
-    const sceneStyle = getComputedStyle(scene);
 
     const sceneWidth = rect.width;
     const circleWidth = parseFloat(circleStyle.width);
@@ -72,7 +68,7 @@ export function Display() {
     const normalizedRadius = radius / sceneWidth;
     //
     setNormalizedCoordinates({ normalizedX, normalizedY, normalizedRadius });
-    console.log({ normalizedX, normalizedY })
+    console.log({ normalizedX, normalizedY });
     // subtract user x,y from db x,y, get he hypo and compare
     // move below to server
     // const a = normalizedX - targetX;
@@ -102,21 +98,30 @@ export function Display() {
   const onConfirm = async (characterId: CharacterPayload["id"]) => {
     // normalize db
     if (!rect) return;
+    console.log({characterId})
 
-    const targetX = 0.5292096219931272;
-    const targetY = 0.15893470790378006;
-
+  
     const { normalizedX, normalizedY, normalizedRadius } = normalizedCoordinate;
-    const a = normalizedX - targetX;
-    const b = normalizedY - targetY;
+  
 
-    const distance = Math.hypot(a, b);
-    const withInRange = distance <= normalizedRadius;
+    // send to server
+
+   
+    const payload = {
+      coordinates: {
+        xCor: normalizedX,
+        yCor: normalizedY,
+        radius: normalizedRadius,
+      },
+      characterId,
+      sceneId: scene.id,
+    };
+    setVisibility(false);
+    const withInRange = await service.confirmSelection(payload);
 
     console.log(withInRange);
-    setVisibility(false);
 
-    if (withInRange) {
+    if (withInRange?.isCorrect) {
       setSelectedCharacters((prev) => [
         ...prev,
         {
@@ -128,12 +133,7 @@ export function Display() {
         },
       ]);
     }
-    // const response = await service.confirmSelection({
-    //   ...normalizedCoordinate,
-    //   characterId,
-    // });
 
-    //
     return console.log({ ...normalizedCoordinate, characterId });
   };
 
@@ -184,7 +184,7 @@ export function Display() {
         <div className="pins" style={{}}>
           {characters.map((c) => {
             const selected = selectedMap.get(c.id);
-
+           
             if (selected) {
               return (
                 <span
@@ -196,12 +196,12 @@ export function Display() {
                     top: selected.coordinate.yCor,
                   }}
                 >
-                  <MapPin size={16} fill="red" />
+                  <MapPin size={16} fill="green" />
                 </span>
               );
             }
 
-            return <MapPin key={c.id}  className="hide" />;
+            return <MapPin key={c.id} className="hide" />;
           })}
         </div>
       </div>

@@ -67,6 +67,7 @@ export async function validateCoordinate(req: Request, res: Response) {
 
   if (!coordinates) throw new Error("CharacterId invalid");
   const isRange = inRange(coordinates, body);
+  console.log({isRange,coordinates,characterId})
 
   const data = isRange
     ? {

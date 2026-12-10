@@ -15,23 +15,24 @@ export type OnConfirmProps = {
 
 const confirmSelection = async (payload: OnConfirmProps) => {
   // scene and char id
+  console.log({payload})
   const { data } = await axios.post(
-    `/api/scenes/${payload.characterId}/${payload.sceneId}`,
+    `/api/scenes/${payload.sceneId}/${payload.characterId}`,
     payload.coordinates,
   );
-  return data;
+  return data?.data;
 };
 
 const getScenes = async (): Promise<ApiResponse<ScenePayload[]>> => {
   const { data } = await axios.get("/api/scenes");
-  return data;
+  return data?.data;
 };
 
 const getScene = async (
   id: ScenePayload["id"],
 ): Promise<ApiResponse<SceneWithCharacterPayload>> => {
   const { data } = await axios.get(`/api/scenes/${id}`);
-  return data;
+  return data?.data;
 };
 
 export const service = { confirmSelection, getScenes, getScene };
