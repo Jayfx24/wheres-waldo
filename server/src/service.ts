@@ -8,7 +8,11 @@ import { prisma } from "./lib/prisma.ts";
   return await prisma.scene.findUnique({
     where: { id },
     include: {
-      character: true,
+      character: {
+        omit:{
+          sceneId: true
+        }
+      },
     },
   });
 };

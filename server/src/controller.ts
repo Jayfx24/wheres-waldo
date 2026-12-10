@@ -1,22 +1,57 @@
 import type { Request, Response } from "express";
 import { gameService } from "./service.js";
-import type { CharacterCoordinatesPayload } from "@waldo/shared";
+import type {
+  ApiResponse,
+  CharacterCoordinatesPayload,
+  ScenePayload,
+  SceneWithCharacterPayload,
+} from "@waldo/shared";
 import { inRange } from "./lib/utils.ts";
 
-export async function getScenes(req: Request, res: Response) {
-  // prefer thumbnail
-  const scenes = await gameService.getScenes();
-  return res.json(scenes);
+function sendSuccess<T>(res: Response<ApiResponse<T>>, data: T, status = 200) {
+  return res.status(status).json({
+    success: true,
+    data,
+  });
 }
 
-export async function getScene(req: Request, res: Response) {
+function sendError(
+  res: Response<ApiResponse<never>>,
+  message: string,
+  code = "INTERNAL_ERROR",
+  status = 500,
+  details?: unknown,
+) {
+  return res.status(status).json({
+    success: false,
+    error: {
+      message,
+      code,
+      details,
+    },
+  });
+}
+
+export async function getScenes(
+  req: Request,
+  res: Response<ApiResponse<ScenePayload[]>>,
+) {
+  // prefer thumbnail
+  const scenes = await gameService.getScenes();
+  return sendSuccess(res, scenes);
+}
+
+export async function getScene(
+  req: Request,
+  res: Response<ApiResponse<SceneWithCharacterPayload | null>>,
+) {
   // prefer thumbnail
   const id = Number(req.params.id);
   if (!id) throw new Error("sceneId must be included");
 
   const scene = await gameService.getScene(id);
 
-  return res.json(scene);
+  return sendSuccess(res, scene);
 }
 
 export async function validateCoordinate(req: Request, res: Response) {
@@ -33,7 +68,6 @@ export async function validateCoordinate(req: Request, res: Response) {
   if (!coordinates) throw new Error("CharacterId invalid");
   const isRange = inRange(coordinates, body);
 
-  console.log("at send")
   const data = isRange
     ? {
         success: true,
@@ -48,5 +82,5 @@ export async function validateCoordinate(req: Request, res: Response) {
           message: "Incorrect response",
         },
       };
- return res.json(data)
+  return res.json(data);
 }

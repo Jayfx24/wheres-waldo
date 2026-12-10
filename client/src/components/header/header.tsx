@@ -25,7 +25,7 @@ export function Header() {
                     )}
                   >
                     <img
-                      src={avatar.url}
+                      src={avatar.imgUrl}
                       alt={avatar.name}
                       className={clsx(selected && styles.selectedImg, "avatar")}
                     />

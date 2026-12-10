@@ -1,3 +1,5 @@
+import type { CharacterCoordinatesPayload, CharacterPayload } from "@waldo/shared";
+
 export type sceneProps = {
   id: string;
   url: string;
@@ -11,8 +13,8 @@ export type CharacterProps = {
 };
 
 export type SelectedCharactersProps = {
-  id: CharacterProps["id"];
-  coordinate: Coordinate;
+  id: CharacterPayload["id"];
+  coordinate: Omit<CharacterCoordinatesPayload, "radius">;
 }[];
 
 export type Coordinate = { x: number; y: number };

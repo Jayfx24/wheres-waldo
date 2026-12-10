@@ -1,9 +1,10 @@
+import type { CharacterPayload } from "@waldo/shared";
 import { useGame } from "../../context/GameProvider";
 import styles from "./drop-menu.module.css";
 
 type DropMenuProps = {
   positioning: { x: number; y: number };
-  onConfirm: (characterId: string) => void;
+  onConfirm: (characterId: CharacterPayload["id"]) => void;
 };
 export function DropMenu({ positioning, onConfirm }: DropMenuProps) {
   const { characters, selectedCharacters } = useGame();

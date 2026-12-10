@@ -24,11 +24,11 @@ describe("Game API integration tests", () => {
     await seed(); //seed
   });
 
-  it("POST scene/:id/:characterId with valid payload but incorrect coordinates", async () => {
+  it("POST scenes/:id/:characterId with valid payload but incorrect coordinates", async () => {
     const scene = await prisma.scene.findFirstOrThrow();
     const character = await prisma.character.findFirstOrThrow();
     const res = await request(app)
-      .post(`/scene/${scene.id}/${character.id}`)
+      .post(`/scenes/${scene.id}/${character.id}`)
       .send({
         xCor: 0,
         yCor: 0,
@@ -45,11 +45,11 @@ describe("Game API integration tests", () => {
     });
   });
 
-  it("POST scene/:id/:characterId with invalid payload", async () => {
+  it("POST scenes/:id/:characterId with invalid payload", async () => {
     const scene = await prisma.scene.findFirstOrThrow();
     const character = await prisma.character.findFirstOrThrow();
     const res = await request(app)
-      .post(`/scene/${scene.id}/${character.id}`)
+      .post(`/scenes/${scene.id}/${character.id}`)
       .send({
         xCor: 0,
         yCor: 0,
@@ -59,12 +59,12 @@ describe("Game API integration tests", () => {
     
   });
 
-  it("POST scene/:id/:characterId with valid payload and correct coordinate", async () => {
+  it("POST scenes/:id/:characterId with valid payload and correct coordinate", async () => {
     const scene = await prisma.scene.findFirstOrThrow();
     const character = await prisma.character.findFirstOrThrow();
     const coors = await gameService.getCoordinates(character.id);
     const res = await request(app)
-      .post(`/scene/${scene.id}/${character.id}`)
+      .post(`/scenes/${scene.id}/${character.id}`)
       .send({
         xCor: coors?.xCor,
         yCor: coors?.yCor,

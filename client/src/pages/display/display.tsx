@@ -5,6 +5,7 @@ import { useRef, useState } from "react";
 import { DropMenu } from "../../components/dropmenu/drop-menu";
 import { useGame } from "../../context/GameProvider";
 import { MapPin } from "lucide-react";
+import type { CharacterPayload, ScenePayload } from "@waldo/shared";
 
 
 
@@ -23,7 +24,7 @@ export function Display() {
   const { characters, selectedCharacters, setSelectedCharacters } = useGame();
 
   const location = useLocation();
-  const scene = location.state?.scene as sceneProps | undefined;
+  const scene = location.state?.scene as ScenePayload | undefined;
   const sceneRef = useRef<HTMLImageElement | null>(null);
   const targetRef = useRef<HTMLSpanElement | null>(null);
   const selectedMap = new Map(selectedCharacters.map((c) => [c.id, c]));
@@ -98,7 +99,7 @@ export function Display() {
     return;
   };
 
-  const onConfirm = async (characterId: CharacterProps["id"]) => {
+  const onConfirm = async (characterId: CharacterPayload["id"]) => {
     // normalize db
     if (!rect) return;
 
@@ -121,8 +122,8 @@ export function Display() {
         {
           id: characterId,
           coordinate: {
-            x: clickCoordinate.x,
-            y: clickCoordinate.y,
+            xCor: clickCoordinate.x,
+            yCor: clickCoordinate.y,
           },
         },
       ]);
@@ -172,7 +173,7 @@ export function Display() {
 
         <div className="">
           <img
-            src={scene?.url}
+            src={scene?.imgUrl}
             alt={scene?.title}
             className={styles.scene}
             onClick={handleCoordinate}
@@ -188,11 +189,11 @@ export function Display() {
               return (
                 <span
                   key={c.id}
-                  id={c.id}
+                  // id={c.id}
                   style={{
                     position: "absolute",
-                    left: selected.coordinate.x,
-                    top: selected.coordinate.y,
+                    left: selected.coordinate.xCor,
+                    top: selected.coordinate.yCor,
                   }}
                 >
                   <MapPin size={16} fill="red" />
@@ -200,7 +201,7 @@ export function Display() {
               );
             }
 
-            return <MapPin key={c.id} id={c.id} className="hide" />;
+            return <MapPin key={c.id}  className="hide" />;
           })}
         </div>
       </div>

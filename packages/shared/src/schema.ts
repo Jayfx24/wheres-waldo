@@ -10,3 +10,36 @@ export const CharacterCoordinates = z.object({
 });
 
 export type CharacterCoordinatesPayload = z.infer<typeof CharacterCoordinates>;
+
+export const Scene = z.object({
+  id: z.number(),
+  title: z.string(),
+  imgUrl: z.string(),
+});
+
+export type ScenePayload = z.infer<typeof Scene>;
+
+export const Character = z.object({
+  id: z.number(),
+ 
+  name: z.string(),
+  imgUrl: z.string(),
+ 
+});
+
+export type CharacterPayload = z.infer<typeof Character>;
+
+export const SceneWithCharacter = Scene.extend({
+  character: Character.array(),
+});
+export type SceneWithCharacterPayload = z.infer<typeof SceneWithCharacter>;
+
+export interface ApiResponse<T> {
+  success: boolean;
+  data?: T;
+  error?: {
+    message: string;
+    code: string;
+    details?: unknown;
+  };
+}

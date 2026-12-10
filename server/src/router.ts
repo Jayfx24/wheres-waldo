@@ -5,7 +5,7 @@ import { validate } from "./validate.ts";
 const router = Router();
 
 router.get("/scenes", getScenes);
-router.get("/scene/:id", getScene);
-router.post("/scene/:id/:characterId",validate(CharacterCoordinates), validateCoordinate);
+router.get("/scenes/:id", getScene);
+router.post("/scenes/:id/:characterId",validate(CharacterCoordinates), validateCoordinate);
 
 export default router;

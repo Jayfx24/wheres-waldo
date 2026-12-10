@@ -6,7 +6,7 @@ const app: Express = express();
 // app.use(express.urlencoded({ extended: false }));
 
 app.use(cors());
-app.use("/api",router);
+app.use(router);
 
 app.listen(3000, (err) => {
   if (err) {

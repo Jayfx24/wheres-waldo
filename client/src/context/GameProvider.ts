@@ -3,12 +3,13 @@ import type {
   CharacterProps,
   SelectedCharactersProps,
 } from "../types";
+import type { CharacterPayload } from "@waldo/shared";
 
 export type GameContextProps = {
   isActive: boolean;
   setIsActive: React.Dispatch<React.SetStateAction<boolean>>;
-  setCharacters: React.Dispatch<React.SetStateAction<CharacterProps[]>>;
-  characters: CharacterProps[];
+  setCharacters: React.Dispatch<React.SetStateAction<CharacterPayload[]>>;
+  characters: CharacterPayload[];
   selectedCharacters: SelectedCharactersProps;
   setSelectedCharacters: React.Dispatch<
     React.SetStateAction<SelectedCharactersProps>
