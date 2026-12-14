@@ -7,6 +7,7 @@ import { useGame } from "../../context/GameProvider";
 import { MapPin } from "lucide-react";
 import type { CharacterPayload, ScenePayload } from "@waldo/shared";
 import { service } from "../../service";
+import { useToast } from "../../components/toast/ToastProvider";
 
 // BUG: Upon refresh it loses data in useLocation
 export function Display() {
@@ -27,7 +28,7 @@ export function Display() {
   const sceneRef = useRef<HTMLImageElement | null>(null);
   const targetRef = useRef<HTMLSpanElement | null>(null);
   const selectedMap = new Map(selectedCharacters.map((c) => [c.id, c]));
-
+  const { showToast } = useToast();
   // coordinate relative to the image
   // TODO: Mobile touch event instead of mouse
   const handleCoordinate = (e: React.MouseEvent<HTMLImageElement>) => {
@@ -69,25 +70,6 @@ export function Display() {
     //
     setNormalizedCoordinates({ normalizedX, normalizedY, normalizedRadius });
     console.log({ normalizedX, normalizedY });
-    // subtract user x,y from db x,y, get he hypo and compare
-    // move below to server
-    // const a = normalizedX - targetX;
-    // const b = normalizedY - targetY;
-
-    // const distance = Math.hypot(a, b);
-    // const withInRange = distance <= normalizedRadius;
-
-    // console.log(withInRange);
-
-    // console.log(
-    //   "normalize:",
-    //   x,
-    //   rect.width,
-    //   " x=",
-    //   normalizedX,
-    //   "y=",
-    //   normalizedY,
-    // );
 
     // TODO: if too close to the edge of the screen flip the x-cor of the dropdown
     setDropMenuCoordinate({ x: dropMenuX, y: dropMenuY });
@@ -98,15 +80,12 @@ export function Display() {
   const onConfirm = async (characterId: CharacterPayload["id"]) => {
     // normalize db
     if (!rect) return;
-    console.log({characterId})
+    console.log({ characterId });
 
-  
     const { normalizedX, normalizedY, normalizedRadius } = normalizedCoordinate;
-  
 
     // send to server
 
-   
     const payload = {
       coordinates: {
         xCor: normalizedX,
@@ -132,9 +111,12 @@ export function Display() {
           },
         },
       ]);
+
+      const character = characters.find((c) => c.id === characterId);
+      return showToast(`${character?.name} spotted successfully`, "success");
     }
 
-    return console.log({ ...normalizedCoordinate, characterId });
+    return showToast(`wrong selection`, "error");
   };
 
   // useEffect(() => {
@@ -184,7 +166,7 @@ export function Display() {
         <div className="pins" style={{}}>
           {characters.map((c) => {
             const selected = selectedMap.get(c.id);
-           
+
             if (selected) {
               return (
                 <span

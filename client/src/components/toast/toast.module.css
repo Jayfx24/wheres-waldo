@@ -1,0 +1,24 @@
+.base {
+    position: absolute;
+    border: 1px solid;
+    bottom: 10%;
+    right: 0;
+    /* width: 100px; */
+    opacity: 0;
+    transform: translateX(100px);
+    transition: transform 300ms ease-in-out, opacity 300ms;
+    z-index: 99;
+    pointer-events: none;
+}
+
+.visible {
+    opacity: 1;
+    transform: translateX(0);
+    pointer-events: auto;
+}
+
+.info {}
+
+.success {}
+
+.error {}

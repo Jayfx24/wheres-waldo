@@ -31,6 +31,7 @@ const getScenes = async (): Promise<ApiResponse<ScenePayload[]>> => {
 const getScene = async (
   id: ScenePayload["id"],
 ): Promise<ApiResponse<SceneWithCharacterPayload>> => {
+
   const { data } = await axios.get(`/api/scenes/${id}`);
   return data?.data;
 };

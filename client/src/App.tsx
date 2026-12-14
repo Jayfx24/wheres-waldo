@@ -4,7 +4,13 @@ import { useEffect, useState } from "react";
 import type { CharacterProps, SelectedCharactersProps } from "./types";
 import { GameContext } from "./context/GameProvider";
 import { Header } from "./components/header/header";
-import type { CharacterPayload, SceneWithCharacterPayload } from "@waldo/shared";
+import { ToastProvider } from "./components/toast/ToastProvider";
+import type {
+  CharacterPayload,
+  SceneWithCharacterPayload,
+} from "@waldo/shared";
+import { Toast } from "./components/toast/toast";
+import type { ToastData } from "./components/toast/type";
 
 function App() {
   const [isActive, setIsActive] = useState(false);
@@ -14,6 +20,37 @@ function App() {
   const location = useLocation();
   const charactersData = useRouteLoaderData<SceneWithCharacterPayload>("play");
 
+  //
+  const [toast, setToast] = useState<ToastData | null>(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    if (!toast) return;
+
+    const on = () => {
+      setVisible(true);
+    };
+
+    on();
+    const timeout = setTimeout(() => {
+      setVisible(false);
+    }, 3000);
+
+    return () => clearTimeout(timeout);
+  }, [toast]);
+
+  function showToast(
+    message: string,
+    type: ToastData["type"] = "info",
+    icon?: React.ReactNode,
+  ) {
+    setToast({
+      id: crypto.randomUUID(),
+      message,
+      type,
+      icon,
+    });
+  }
   useEffect(() => {
     const handleActive = () => {
       setIsActive(location.pathname.startsWith("/play"));
@@ -35,12 +72,13 @@ function App() {
         setSelectedCharacters,
       }}
     >
-      <>
+      <ToastProvider value={{ showToast }}>
         <Header />
         <main>
           <Outlet />
         </main>
-      </>
+        <Toast toast={toast} visible={visible} />
+      </ToastProvider>
     </GameContext>
   );
 }
