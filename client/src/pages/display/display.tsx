@@ -31,7 +31,7 @@ export function Display() {
   const { showToast } = useToast();
   // coordinate relative to the image
   // TODO: Mobile touch event instead of mouse
-  const handleCoordinate = (e: React.MouseEvent<HTMLImageElement>) => {
+  const handleCoordinate = (e: React.PointerEvent<HTMLImageElement>) => {
     console.log(rect);
 
     if (!rect) throw new Error("bounding cors needed");
@@ -158,8 +158,9 @@ export function Display() {
             src={scene?.imgUrl}
             alt={scene?.title}
             className={styles.scene}
-            onClick={handleCoordinate}
-            onClickCapture={boundingBox}
+            // onClick={handleCoordinate}/]
+            onPointerDown={handleCoordinate}
+            onPointerDownCapture={boundingBox}
             ref={sceneRef}
           />
         </div>

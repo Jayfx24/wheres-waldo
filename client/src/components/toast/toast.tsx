@@ -22,5 +22,5 @@ export function Toast({toast,visible}:ToastProps) {
     >
       {toast?.icon ?? <Info />} <p>{toast?.message ?? "testing xym lorem"}</p>
     </div>
-  );
+  );w
 }
