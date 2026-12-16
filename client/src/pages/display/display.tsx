@@ -24,10 +24,9 @@ export function Display() {
   });
   const { characters, selectedCharacters, setSelectedCharacters, setTimer,setCharacters } =
     useGame();
-  const sceneData = useLoaderData<typeof sceneLoader>();
+  const scene = useLoaderData<typeof sceneLoader>();
 
   const location = useLocation();
-  const scene = location.state?.scene as ScenePayload;
   const sceneRef = useRef<HTMLImageElement | null>(null);
   const targetRef = useRef<HTMLSpanElement | null>(null);
   const selectedMap = new Map(selectedCharacters.map((c) => [c.id, c]));
@@ -35,17 +34,17 @@ export function Display() {
 
 
 
-  console.log({ sceneData });
+  console.log({ scene });
 
   useEffect(() => {
     const elapsedTime =
-      Date.now() - new Date(sceneData.timer.startedAt).getTime();
+      Date.now() - new Date(scene.timer.startedAt).getTime();
     setTimer( elapsedTime);
-  }, [sceneData, setTimer]);
+  }, [scene, setTimer]);
  
    useEffect(() => {
-   setCharacters(sceneData.character)
-  }, [sceneData,setCharacters])
+   setCharacters(scene.character)
+  }, [scene,setCharacters])
 
   const handleCoordinate = (e: React.PointerEvent<HTMLImageElement>) => {
     console.log(rect);
