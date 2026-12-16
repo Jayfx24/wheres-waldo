@@ -1,13 +1,13 @@
-import { useLocation } from "react-router";
-import { type CharacterProps, type sceneProps } from "../../types";
+import { useLoaderData, useLocation } from "react-router";
 import styles from "./display.module.css";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { DropMenu } from "../../components/dropmenu/drop-menu";
 import { useGame } from "../../context/GameProvider";
 import { MapPin } from "lucide-react";
 import type { CharacterPayload, ScenePayload } from "@waldo/shared";
 import { service } from "../../service";
 import { useToast } from "../../components/toast/ToastProvider";
+import type { sceneLoader } from "../../loader";
 
 // BUG: Upon refresh it loses data in useLocation
 export function Display() {
@@ -16,12 +16,15 @@ export function Display() {
   const [dropMenuCoordinate, setDropMenuCoordinate] = useState({ x: 0, y: 0 });
   const [clickCoordinate, setClickCoordinate] = useState({ x: 0, y: 0 });
   const [visibility, setVisibility] = useState(false);
+
   const [normalizedCoordinate, setNormalizedCoordinates] = useState({
     normalizedX: 0,
     normalizedY: 0,
     normalizedRadius: 0,
   });
-  const { characters, selectedCharacters, setSelectedCharacters } = useGame();
+  const { characters, selectedCharacters, setSelectedCharacters, setTimer } =
+    useGame();
+  const sceneData = useLoaderData<typeof sceneLoader>();
 
   const location = useLocation();
   const scene = location.state?.scene as ScenePayload;
@@ -29,8 +32,15 @@ export function Display() {
   const targetRef = useRef<HTMLSpanElement | null>(null);
   const selectedMap = new Map(selectedCharacters.map((c) => [c.id, c]));
   const { showToast } = useToast();
-  // coordinate relative to the image
-  // TODO: Mobile touch event instead of mouse
+
+  console.log({ sceneData });
+
+  useEffect(() => {
+    const elapsedTime =
+      Date.now() - new Date(sceneData.timer.startedAt).getTime();
+    setTimer( elapsedTime);
+  }, [sceneData, setTimer]);
+ 
   const handleCoordinate = (e: React.PointerEvent<HTMLImageElement>) => {
     console.log(rect);
 
@@ -121,7 +131,6 @@ export function Display() {
 
   // useEffect(() => {
   const boundingBox = () => {
-    console.log("clicked");
     if (sceneRef.current) {
       setRect(sceneRef.current.getBoundingClientRect());
       setVisibility(true);

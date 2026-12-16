@@ -7,6 +7,7 @@ import type {
   SceneWithCharacterPayload,
 } from "@waldo/shared";
 import { inRange } from "./lib/utils.ts";
+import { prisma } from "./lib/prisma.ts";
 
 function sendSuccess<T>(res: Response<ApiResponse<T>>, data: T, status = 200) {
   return res.status(status).json({
@@ -51,7 +52,14 @@ export async function getScene(
 
   const scene = await gameService.getScene(id);
 
-  return sendSuccess(res, scene);
+  if (!scene) return sendError(res, "Scene not found", "SCENE_NOT_FOUND", 404);
+
+  // save startId and start time in memory
+  const timer = await gameService.startTimer(scene.id);
+  const startTime = performance.now()
+  const formattedTimer = {...timer, startTime}
+
+  return sendSuccess(res, { ...scene, timer });
 }
 
 export async function validateCoordinate(req: Request, res: Response) {
@@ -67,7 +75,7 @@ export async function validateCoordinate(req: Request, res: Response) {
 
   if (!coordinates) throw new Error("CharacterId invalid");
   const isRange = inRange(coordinates, body);
-  console.log({isRange,coordinates,characterId})
+  console.log({ isRange, coordinates, characterId });
 
   const data = isRange
     ? {

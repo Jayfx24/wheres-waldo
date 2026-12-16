@@ -1,9 +1,10 @@
 import clsx from "clsx";
 import { useGame } from "../../context/GameProvider";
 import styles from "./header.module.css";
+import { Timer } from "../timer/timer";
 
 export function Header() {
-  const { isActive, characters, selectedCharacters } = useGame();
+  const { isActive, characters, selectedCharacters, timer } = useGame();
   const selectedMap = new Map(selectedCharacters.map((c) => [c.id, c]));
 
   return (
@@ -35,7 +36,7 @@ export function Header() {
               );
             })}
           </div>
-          <span>Timer</span>
+          <Timer />{" "}
         </div>
       )}
     </header>

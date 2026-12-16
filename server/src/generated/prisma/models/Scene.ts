@@ -201,6 +201,7 @@ export type SceneWhereInput = {
   imgUrl?: Prisma.StringFilter<"Scene"> | string
   title?: Prisma.StringFilter<"Scene"> | string
   character?: Prisma.CharacterListRelationFilter
+  timer?: Prisma.TimerListRelationFilter
 }
 
 export type SceneOrderByWithRelationInput = {
@@ -208,6 +209,7 @@ export type SceneOrderByWithRelationInput = {
   imgUrl?: Prisma.SortOrder
   title?: Prisma.SortOrder
   character?: Prisma.CharacterOrderByRelationAggregateInput
+  timer?: Prisma.TimerOrderByRelationAggregateInput
 }
 
 export type SceneWhereUniqueInput = Prisma.AtLeast<{
@@ -218,6 +220,7 @@ export type SceneWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.SceneWhereInput[]
   NOT?: Prisma.SceneWhereInput | Prisma.SceneWhereInput[]
   character?: Prisma.CharacterListRelationFilter
+  timer?: Prisma.TimerListRelationFilter
 }, "id" | "imgUrl" | "title">
 
 export type SceneOrderByWithAggregationInput = {
@@ -244,6 +247,7 @@ export type SceneCreateInput = {
   imgUrl: string
   title: string
   character?: Prisma.CharacterCreateNestedManyWithoutSceneInput
+  timer?: Prisma.TimerCreateNestedManyWithoutSceneInput
 }
 
 export type SceneUncheckedCreateInput = {
@@ -251,12 +255,14 @@ export type SceneUncheckedCreateInput = {
   imgUrl: string
   title: string
   character?: Prisma.CharacterUncheckedCreateNestedManyWithoutSceneInput
+  timer?: Prisma.TimerUncheckedCreateNestedManyWithoutSceneInput
 }
 
 export type SceneUpdateInput = {
   imgUrl?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   character?: Prisma.CharacterUpdateManyWithoutSceneNestedInput
+  timer?: Prisma.TimerUpdateManyWithoutSceneNestedInput
 }
 
 export type SceneUncheckedUpdateInput = {
@@ -264,6 +270,7 @@ export type SceneUncheckedUpdateInput = {
   imgUrl?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
   character?: Prisma.CharacterUncheckedUpdateManyWithoutSceneNestedInput
+  timer?: Prisma.TimerUncheckedUpdateManyWithoutSceneNestedInput
 }
 
 export type SceneCreateManyInput = {
@@ -340,15 +347,31 @@ export type SceneUpdateOneRequiredWithoutCharacterNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.SceneUpdateToOneWithWhereWithoutCharacterInput, Prisma.SceneUpdateWithoutCharacterInput>, Prisma.SceneUncheckedUpdateWithoutCharacterInput>
 }
 
+export type SceneCreateNestedOneWithoutTimerInput = {
+  create?: Prisma.XOR<Prisma.SceneCreateWithoutTimerInput, Prisma.SceneUncheckedCreateWithoutTimerInput>
+  connectOrCreate?: Prisma.SceneCreateOrConnectWithoutTimerInput
+  connect?: Prisma.SceneWhereUniqueInput
+}
+
+export type SceneUpdateOneRequiredWithoutTimerNestedInput = {
+  create?: Prisma.XOR<Prisma.SceneCreateWithoutTimerInput, Prisma.SceneUncheckedCreateWithoutTimerInput>
+  connectOrCreate?: Prisma.SceneCreateOrConnectWithoutTimerInput
+  upsert?: Prisma.SceneUpsertWithoutTimerInput
+  connect?: Prisma.SceneWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.SceneUpdateToOneWithWhereWithoutTimerInput, Prisma.SceneUpdateWithoutTimerInput>, Prisma.SceneUncheckedUpdateWithoutTimerInput>
+}
+
 export type SceneCreateWithoutCharacterInput = {
   imgUrl: string
   title: string
+  timer?: Prisma.TimerCreateNestedManyWithoutSceneInput
 }
 
 export type SceneUncheckedCreateWithoutCharacterInput = {
   id?: number
   imgUrl: string
   title: string
+  timer?: Prisma.TimerUncheckedCreateNestedManyWithoutSceneInput
 }
 
 export type SceneCreateOrConnectWithoutCharacterInput = {
@@ -370,12 +393,56 @@ export type SceneUpdateToOneWithWhereWithoutCharacterInput = {
 export type SceneUpdateWithoutCharacterInput = {
   imgUrl?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
+  timer?: Prisma.TimerUpdateManyWithoutSceneNestedInput
 }
 
 export type SceneUncheckedUpdateWithoutCharacterInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   imgUrl?: Prisma.StringFieldUpdateOperationsInput | string
   title?: Prisma.StringFieldUpdateOperationsInput | string
+  timer?: Prisma.TimerUncheckedUpdateManyWithoutSceneNestedInput
+}
+
+export type SceneCreateWithoutTimerInput = {
+  imgUrl: string
+  title: string
+  character?: Prisma.CharacterCreateNestedManyWithoutSceneInput
+}
+
+export type SceneUncheckedCreateWithoutTimerInput = {
+  id?: number
+  imgUrl: string
+  title: string
+  character?: Prisma.CharacterUncheckedCreateNestedManyWithoutSceneInput
+}
+
+export type SceneCreateOrConnectWithoutTimerInput = {
+  where: Prisma.SceneWhereUniqueInput
+  create: Prisma.XOR<Prisma.SceneCreateWithoutTimerInput, Prisma.SceneUncheckedCreateWithoutTimerInput>
+}
+
+export type SceneUpsertWithoutTimerInput = {
+  update: Prisma.XOR<Prisma.SceneUpdateWithoutTimerInput, Prisma.SceneUncheckedUpdateWithoutTimerInput>
+  create: Prisma.XOR<Prisma.SceneCreateWithoutTimerInput, Prisma.SceneUncheckedCreateWithoutTimerInput>
+  where?: Prisma.SceneWhereInput
+}
+
+export type SceneUpdateToOneWithWhereWithoutTimerInput = {
+  where?: Prisma.SceneWhereInput
+  data: Prisma.XOR<Prisma.SceneUpdateWithoutTimerInput, Prisma.SceneUncheckedUpdateWithoutTimerInput>
+}
+
+export type SceneUpdateWithoutTimerInput = {
+  imgUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  character?: Prisma.CharacterUpdateManyWithoutSceneNestedInput
+}
+
+export type SceneUncheckedUpdateWithoutTimerInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  imgUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  character?: Prisma.CharacterUncheckedUpdateManyWithoutSceneNestedInput
 }
 
 
@@ -385,10 +452,12 @@ export type SceneUncheckedUpdateWithoutCharacterInput = {
 
 export type SceneCountOutputType = {
   character: number
+  timer: number
 }
 
 export type SceneCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   character?: boolean | SceneCountOutputTypeCountCharacterArgs
+  timer?: boolean | SceneCountOutputTypeCountTimerArgs
 }
 
 /**
@@ -408,12 +477,20 @@ export type SceneCountOutputTypeCountCharacterArgs<ExtArgs extends runtime.Types
   where?: Prisma.CharacterWhereInput
 }
 
+/**
+ * SceneCountOutputType without action
+ */
+export type SceneCountOutputTypeCountTimerArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TimerWhereInput
+}
+
 
 export type SceneSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   imgUrl?: boolean
   title?: boolean
   character?: boolean | Prisma.Scene$characterArgs<ExtArgs>
+  timer?: boolean | Prisma.Scene$timerArgs<ExtArgs>
   _count?: boolean | Prisma.SceneCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["scene"]>
 
@@ -438,6 +515,7 @@ export type SceneSelectScalar = {
 export type SceneOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "imgUrl" | "title", ExtArgs["result"]["scene"]>
 export type SceneInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   character?: boolean | Prisma.Scene$characterArgs<ExtArgs>
+  timer?: boolean | Prisma.Scene$timerArgs<ExtArgs>
   _count?: boolean | Prisma.SceneCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type SceneIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -447,6 +525,7 @@ export type $ScenePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   name: "Scene"
   objects: {
     character: Prisma.$CharacterPayload<ExtArgs>[]
+    timer: Prisma.$TimerPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
@@ -847,6 +926,7 @@ readonly fields: SceneFieldRefs;
 export interface Prisma__SceneClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   character<T extends Prisma.Scene$characterArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Scene$characterArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CharacterPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  timer<T extends Prisma.Scene$timerArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Scene$timerArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TimerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1293,6 +1373,30 @@ export type Scene$characterArgs<ExtArgs extends runtime.Types.Extensions.Interna
   take?: number
   skip?: number
   distinct?: Prisma.CharacterScalarFieldEnum | Prisma.CharacterScalarFieldEnum[]
+}
+
+/**
+ * Scene.timer
+ */
+export type Scene$timerArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Timer
+   */
+  select?: Prisma.TimerSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Timer
+   */
+  omit?: Prisma.TimerOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TimerInclude<ExtArgs> | null
+  where?: Prisma.TimerWhereInput
+  orderBy?: Prisma.TimerOrderByWithRelationInput | Prisma.TimerOrderByWithRelationInput[]
+  cursor?: Prisma.TimerWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TimerScalarFieldEnum | Prisma.TimerScalarFieldEnum[]
 }
 
 /**

@@ -19,6 +19,9 @@ function App() {
     useState<SelectedCharactersProps>([]);
   const location = useLocation();
   const charactersData = useRouteLoaderData<SceneWithCharacterPayload>("play");
+  const [timer, setTimer] = useState(0);
+  // const [seconds, setSeconds] = useState(0);
+  // const [minutes, setMinutes] = useState(0);
 
   //
   const [toast, setToast] = useState<ToastData | null>(null);
@@ -70,6 +73,8 @@ function App() {
         characters,
         selectedCharacters,
         setSelectedCharacters,
+        setTimer,
+        timer,
       }}
     >
       <ToastProvider value={{ showToast }}>

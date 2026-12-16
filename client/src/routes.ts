@@ -3,6 +3,7 @@ import App from "./App";
 import { Dashboard } from "./pages/dashboard/dashboard";
 import { Display } from "./pages/display/display";
 import { service } from "./service";
+import { sceneLoader } from "./loader";
 
 export const router = createBrowserRouter([
   {
@@ -20,13 +21,13 @@ export const router = createBrowserRouter([
         // loader: async () =>
         //   await fetch("characters.json").then((res) => res.json()),
 
-        loader: async ({ params }: LoaderFunctionArgs) => {
-          console.group({params})
-          const { id } = params;
-          return await service.getScene(Number(id));
-        },
-
-        children: [{ path: ":id", Component: Display }],
+        children: [
+          {
+            path: ":id",
+            Component: Display,
+            loader: sceneLoader,
+          },
+        ],
       },
     ],
   },

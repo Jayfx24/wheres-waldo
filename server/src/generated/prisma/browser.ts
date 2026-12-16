@@ -27,3 +27,8 @@ export type Scene = Prisma.SceneModel
  * 
  */
 export type Character = Prisma.CharacterModel
+/**
+ * Model Timer
+ * 
+ */
+export type Timer = Prisma.TimerModel

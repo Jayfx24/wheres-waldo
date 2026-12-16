@@ -12,29 +12,32 @@ datasource db {
   provider = "postgresql"
 }
 
-model Scene{
-  id Int @id @default(autoincrement()) 
+model Scene {
+  id     Int    @id @default(autoincrement())
   imgUrl String @unique
-  title String @unique
+  title  String @unique
 
   character Character[]
-
-  
-
+  timer    Timer[]
 }
 
-model Character{
-  id Int @id @default(autoincrement()) 
+model Character {
+  id      Int    @id @default(autoincrement())
   sceneId Int
-  name String @unique
-  imgUrl String
-  xCor Float
-  yCor  Float
-  
-  scene    Scene    @relation(fields: [sceneId], references: [id]) 
+  name    String @unique
+  imgUrl  String
+  xCor    Float
+  yCor    Float
 
-  @@unique([sceneId,name])
+  scene Scene @relation(fields: [sceneId], references: [id])
 
-
+  @@unique([sceneId, name])
 }
 
+model Timer {
+  id        String    @id @default(uuid())
+  sceneId   Int
+  startedAt DateTime 
+  endedAt   DateTime?
+  scene     Scene     @relation(fields: [sceneId], references: [id])
+}

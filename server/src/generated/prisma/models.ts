@@ -10,4 +10,5 @@
  */
 export type * from './models/Scene.ts'
 export type * from './models/Character.ts'
+export type * from './models/Timer.ts'
 export type * from './commonInputTypes.ts'
