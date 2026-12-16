@@ -21,10 +21,11 @@ export function DropMenu({ positioning, onConfirm }: DropMenuProps) {
       <span>Select your char</span>
       <ul id="characters">
         {characters.map((x) => {
+          
           return (
-            !selectedMap.has(x.id) && (
-              <li value="" key={x.id}>
-                <button onClick={() => onConfirm(x.id)}>{x.name}</button>
+             (
+              <li value="" key={x.id} >
+                <button onClick={() => onConfirm(x.id)} disabled={selectedMap.has(x.id)}>{x.name}</button>
               </li>
             )
           );

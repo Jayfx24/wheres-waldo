@@ -22,7 +22,7 @@ export function Display() {
     normalizedY: 0,
     normalizedRadius: 0,
   });
-  const { characters, selectedCharacters, setSelectedCharacters, setTimer } =
+  const { characters, selectedCharacters, setSelectedCharacters, setTimer,setCharacters } =
     useGame();
   const sceneData = useLoaderData<typeof sceneLoader>();
 
@@ -33,6 +33,8 @@ export function Display() {
   const selectedMap = new Map(selectedCharacters.map((c) => [c.id, c]));
   const { showToast } = useToast();
 
+
+
   console.log({ sceneData });
 
   useEffect(() => {
@@ -41,6 +43,10 @@ export function Display() {
     setTimer( elapsedTime);
   }, [sceneData, setTimer]);
  
+   useEffect(() => {
+   setCharacters(sceneData.character)
+  }, [sceneData,setCharacters])
+
   const handleCoordinate = (e: React.PointerEvent<HTMLImageElement>) => {
     console.log(rect);
 

@@ -18,8 +18,7 @@ function App() {
   const [selectedCharacters, setSelectedCharacters] =
     useState<SelectedCharactersProps>([]);
   const location = useLocation();
-  const charactersData = useRouteLoaderData<SceneWithCharacterPayload>("play");
-  const [timer, setTimer] = useState(0);
+  const [timer, setTimer] = useState(0); //ms
   // const [seconds, setSeconds] = useState(0);
   // const [minutes, setMinutes] = useState(0);
 
@@ -57,12 +56,11 @@ function App() {
   useEffect(() => {
     const handleActive = () => {
       setIsActive(location.pathname.startsWith("/play"));
-      if (charactersData) setCharacters(charactersData.character);
-      console.log(charactersData);
+    
     };
 
     handleActive();
-  }, [location.pathname, charactersData]);
+  }, [location.pathname]);
 
   return (
     <GameContext
