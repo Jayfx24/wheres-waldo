@@ -13,6 +13,9 @@ export type GameContextProps = {
   >;
   setTimer: (value: number) => void;
   timer: number;
+  setIsGameOver: (value: boolean) => void;
+  isGameOver: boolean
+
   // setSeconds: (value: number) => void;
   // setMinutes: (value: number) => void;
   // seconds: number;
@@ -27,6 +30,8 @@ export const GameContext = createContext<GameContextProps | null>({
   setSelectedCharacters: () => {},
   setTimer: () => {},
   timer: 0,
+  setIsGameOver: () => {},
+  isGameOver: false
 });
 
 export function useGame() {

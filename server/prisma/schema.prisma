@@ -29,6 +29,7 @@ model Character {
   xCor    Float
   yCor    Float
 
+  characterFound  CharacterFound[]
   scene Scene @relation(fields: [sceneId], references: [id])
 
   @@unique([sceneId, name])
@@ -39,5 +40,26 @@ model Timer {
   sceneId   Int
   startedAt DateTime 
   endedAt   DateTime?
+  elapsedMs Int @default(0)
+  completedCount  Int @default(0) //remove
+
+  characterFound  CharacterFound[]
   scene     Scene     @relation(fields: [sceneId], references: [id])
+
+
+@@index([sceneId])
+}
+
+
+model CharacterFound {
+  id        String    @id @default(uuid())
+  timerId   String
+  characterId Int
+  foundAt DateTime @default(now())
+
+  timer     Timer     @relation(fields: [timerId], references: [id])
+  character     Character     @relation(fields: [characterId], references: [id])
+
+  @@unique([timerId,characterId])
+
 }

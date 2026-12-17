@@ -8,6 +8,7 @@ import type { CharacterPayload, ScenePayload } from "@waldo/shared";
 import { service } from "../../service";
 import { useToast } from "../../components/toast/ToastProvider";
 import type { sceneLoader } from "../../loader";
+import { formatMsToMinutesAndSeconds } from "../../utils";
 
 // BUG: Upon refresh it loses data in useLocation
 export function Display() {
@@ -22,30 +23,55 @@ export function Display() {
     normalizedY: 0,
     normalizedRadius: 0,
   });
-  const { characters, selectedCharacters, setSelectedCharacters, setTimer,setCharacters } =
-    useGame();
+  const {
+    characters,
+    selectedCharacters,
+    setSelectedCharacters,
+    setTimer,
+    setCharacters,
+    timer,
+    isGameOver,
+    setIsGameOver
+  } = useGame();
   const scene = useLoaderData<typeof sceneLoader>();
 
   const location = useLocation();
   const sceneRef = useRef<HTMLImageElement | null>(null);
   const targetRef = useRef<HTMLSpanElement | null>(null);
   const selectedMap = new Map(selectedCharacters.map((c) => [c.id, c]));
+  const dialogRef = useRef<HTMLDialogElement>(null);
   const { showToast } = useToast();
-
-
 
   console.log({ scene });
 
-  useEffect(() => {
-    const elapsedTime =
-      Date.now() - new Date(scene.timer.startedAt).getTime();
-    setTimer( elapsedTime);
-  }, [scene, setTimer]);
- 
-   useEffect(() => {
-   setCharacters(scene.character)
-  }, [scene,setCharacters])
+  const openDialog = () => dialogRef && dialogRef.current?.showModal();
+  const closeDialog = () => dialogRef && dialogRef.current?.close();
 
+ 
+  useEffect(() => {
+    const elapsedTime = Date.now() - new Date(scene.timer.startedAt).getTime(); //serverNow
+    setTimer(performance.now()-elapsedTime)
+ 
+  }, [scene,setTimer,isGameOver]);
+
+  useEffect(() => {
+    setCharacters(scene.character);
+  }, [scene, setCharacters]);
+
+  useEffect(() => {
+    const onConfirm = () => {
+      if (
+        characters.length > 1 &&
+        selectedCharacters.length === characters.length
+      ) {
+        setIsGameOver(false);
+        // stop timer
+        console.log({ selectedCharacters, characters });
+        openDialog();
+      }
+    };
+    onConfirm();
+  }, [setIsGameOver, characters, selectedCharacters]);
   const handleCoordinate = (e: React.PointerEvent<HTMLImageElement>) => {
     console.log(rect);
 
@@ -106,6 +132,7 @@ export function Display() {
         xCor: normalizedX,
         yCor: normalizedY,
         radius: normalizedRadius,
+        timerId: scene.timer.id
       },
       characterId,
       sceneId: scene.id,
@@ -134,7 +161,16 @@ export function Display() {
     return showToast(`wrong selection`, "error");
   };
 
-  // useEffect(() => {
+  const handleSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
+    e.preventDefault();
+
+    const formData = new FormData(e.currentTarget);
+    const data = formData.entries();
+
+    console.log(...data);
+  };
+
+
   const boundingBox = () => {
     if (sceneRef.current) {
       setRect(sceneRef.current.getBoundingClientRect());
@@ -142,8 +178,7 @@ export function Display() {
     }
   };
 
-  //   boundingBox();
-  // }, []);
+
 
   return (
     <section>
@@ -201,6 +236,22 @@ export function Display() {
             return <MapPin key={c.id} className="hide" />;
           })}
         </div>
+        <dialog ref={dialogRef}>
+          {/* get finial score from server */}
+          <span>Your time score is {formatMsToMinutesAndSeconds(timer)} </span>
+
+          <form onSubmit={handleSubmit}>
+            <div className="form-group">
+              <label htmlFor="username">Your desired name</label>
+              <input
+                type="text"
+                name="username"
+                placeholder="Save your time-score with your name"
+              />
+            </div>
+            <button type="submit">Save</button>
+          </form>
+        </dialog>
       </div>
     </section>
   );

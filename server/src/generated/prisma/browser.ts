@@ -32,3 +32,8 @@ export type Character = Prisma.CharacterModel
  * 
  */
 export type Timer = Prisma.TimerModel
+/**
+ * Model CharacterFound
+ * 
+ */
+export type CharacterFound = Prisma.CharacterFoundModel

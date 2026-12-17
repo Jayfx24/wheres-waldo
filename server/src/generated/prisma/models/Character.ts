@@ -236,6 +236,7 @@ export type CharacterWhereInput = {
   imgUrl?: Prisma.StringFilter<"Character"> | string
   xCor?: Prisma.FloatFilter<"Character"> | number
   yCor?: Prisma.FloatFilter<"Character"> | number
+  characterFound?: Prisma.CharacterFoundListRelationFilter
   scene?: Prisma.XOR<Prisma.SceneScalarRelationFilter, Prisma.SceneWhereInput>
 }
 
@@ -246,6 +247,7 @@ export type CharacterOrderByWithRelationInput = {
   imgUrl?: Prisma.SortOrder
   xCor?: Prisma.SortOrder
   yCor?: Prisma.SortOrder
+  characterFound?: Prisma.CharacterFoundOrderByRelationAggregateInput
   scene?: Prisma.SceneOrderByWithRelationInput
 }
 
@@ -260,6 +262,7 @@ export type CharacterWhereUniqueInput = Prisma.AtLeast<{
   imgUrl?: Prisma.StringFilter<"Character"> | string
   xCor?: Prisma.FloatFilter<"Character"> | number
   yCor?: Prisma.FloatFilter<"Character"> | number
+  characterFound?: Prisma.CharacterFoundListRelationFilter
   scene?: Prisma.XOR<Prisma.SceneScalarRelationFilter, Prisma.SceneWhereInput>
 }, "id" | "name" | "sceneId_name">
 
@@ -294,6 +297,7 @@ export type CharacterCreateInput = {
   imgUrl: string
   xCor: number
   yCor: number
+  characterFound?: Prisma.CharacterFoundCreateNestedManyWithoutCharacterInput
   scene: Prisma.SceneCreateNestedOneWithoutCharacterInput
 }
 
@@ -304,6 +308,7 @@ export type CharacterUncheckedCreateInput = {
   imgUrl: string
   xCor: number
   yCor: number
+  characterFound?: Prisma.CharacterFoundUncheckedCreateNestedManyWithoutCharacterInput
 }
 
 export type CharacterUpdateInput = {
@@ -311,6 +316,7 @@ export type CharacterUpdateInput = {
   imgUrl?: Prisma.StringFieldUpdateOperationsInput | string
   xCor?: Prisma.FloatFieldUpdateOperationsInput | number
   yCor?: Prisma.FloatFieldUpdateOperationsInput | number
+  characterFound?: Prisma.CharacterFoundUpdateManyWithoutCharacterNestedInput
   scene?: Prisma.SceneUpdateOneRequiredWithoutCharacterNestedInput
 }
 
@@ -321,6 +327,7 @@ export type CharacterUncheckedUpdateInput = {
   imgUrl?: Prisma.StringFieldUpdateOperationsInput | string
   xCor?: Prisma.FloatFieldUpdateOperationsInput | number
   yCor?: Prisma.FloatFieldUpdateOperationsInput | number
+  characterFound?: Prisma.CharacterFoundUncheckedUpdateManyWithoutCharacterNestedInput
 }
 
 export type CharacterCreateManyInput = {
@@ -404,6 +411,11 @@ export type CharacterSumOrderByAggregateInput = {
   yCor?: Prisma.SortOrder
 }
 
+export type CharacterScalarRelationFilter = {
+  is?: Prisma.CharacterWhereInput
+  isNot?: Prisma.CharacterWhereInput
+}
+
 export type CharacterCreateNestedManyWithoutSceneInput = {
   create?: Prisma.XOR<Prisma.CharacterCreateWithoutSceneInput, Prisma.CharacterUncheckedCreateWithoutSceneInput> | Prisma.CharacterCreateWithoutSceneInput[] | Prisma.CharacterUncheckedCreateWithoutSceneInput[]
   connectOrCreate?: Prisma.CharacterCreateOrConnectWithoutSceneInput | Prisma.CharacterCreateOrConnectWithoutSceneInput[]
@@ -454,11 +466,26 @@ export type FloatFieldUpdateOperationsInput = {
   divide?: number
 }
 
+export type CharacterCreateNestedOneWithoutCharacterFoundInput = {
+  create?: Prisma.XOR<Prisma.CharacterCreateWithoutCharacterFoundInput, Prisma.CharacterUncheckedCreateWithoutCharacterFoundInput>
+  connectOrCreate?: Prisma.CharacterCreateOrConnectWithoutCharacterFoundInput
+  connect?: Prisma.CharacterWhereUniqueInput
+}
+
+export type CharacterUpdateOneRequiredWithoutCharacterFoundNestedInput = {
+  create?: Prisma.XOR<Prisma.CharacterCreateWithoutCharacterFoundInput, Prisma.CharacterUncheckedCreateWithoutCharacterFoundInput>
+  connectOrCreate?: Prisma.CharacterCreateOrConnectWithoutCharacterFoundInput
+  upsert?: Prisma.CharacterUpsertWithoutCharacterFoundInput
+  connect?: Prisma.CharacterWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CharacterUpdateToOneWithWhereWithoutCharacterFoundInput, Prisma.CharacterUpdateWithoutCharacterFoundInput>, Prisma.CharacterUncheckedUpdateWithoutCharacterFoundInput>
+}
+
 export type CharacterCreateWithoutSceneInput = {
   name: string
   imgUrl: string
   xCor: number
   yCor: number
+  characterFound?: Prisma.CharacterFoundCreateNestedManyWithoutCharacterInput
 }
 
 export type CharacterUncheckedCreateWithoutSceneInput = {
@@ -467,6 +494,7 @@ export type CharacterUncheckedCreateWithoutSceneInput = {
   imgUrl: string
   xCor: number
   yCor: number
+  characterFound?: Prisma.CharacterFoundUncheckedCreateNestedManyWithoutCharacterInput
 }
 
 export type CharacterCreateOrConnectWithoutSceneInput = {
@@ -507,6 +535,56 @@ export type CharacterScalarWhereInput = {
   yCor?: Prisma.FloatFilter<"Character"> | number
 }
 
+export type CharacterCreateWithoutCharacterFoundInput = {
+  name: string
+  imgUrl: string
+  xCor: number
+  yCor: number
+  scene: Prisma.SceneCreateNestedOneWithoutCharacterInput
+}
+
+export type CharacterUncheckedCreateWithoutCharacterFoundInput = {
+  id?: number
+  sceneId: number
+  name: string
+  imgUrl: string
+  xCor: number
+  yCor: number
+}
+
+export type CharacterCreateOrConnectWithoutCharacterFoundInput = {
+  where: Prisma.CharacterWhereUniqueInput
+  create: Prisma.XOR<Prisma.CharacterCreateWithoutCharacterFoundInput, Prisma.CharacterUncheckedCreateWithoutCharacterFoundInput>
+}
+
+export type CharacterUpsertWithoutCharacterFoundInput = {
+  update: Prisma.XOR<Prisma.CharacterUpdateWithoutCharacterFoundInput, Prisma.CharacterUncheckedUpdateWithoutCharacterFoundInput>
+  create: Prisma.XOR<Prisma.CharacterCreateWithoutCharacterFoundInput, Prisma.CharacterUncheckedCreateWithoutCharacterFoundInput>
+  where?: Prisma.CharacterWhereInput
+}
+
+export type CharacterUpdateToOneWithWhereWithoutCharacterFoundInput = {
+  where?: Prisma.CharacterWhereInput
+  data: Prisma.XOR<Prisma.CharacterUpdateWithoutCharacterFoundInput, Prisma.CharacterUncheckedUpdateWithoutCharacterFoundInput>
+}
+
+export type CharacterUpdateWithoutCharacterFoundInput = {
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  imgUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  xCor?: Prisma.FloatFieldUpdateOperationsInput | number
+  yCor?: Prisma.FloatFieldUpdateOperationsInput | number
+  scene?: Prisma.SceneUpdateOneRequiredWithoutCharacterNestedInput
+}
+
+export type CharacterUncheckedUpdateWithoutCharacterFoundInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  sceneId?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  imgUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  xCor?: Prisma.FloatFieldUpdateOperationsInput | number
+  yCor?: Prisma.FloatFieldUpdateOperationsInput | number
+}
+
 export type CharacterCreateManySceneInput = {
   id?: number
   name: string
@@ -520,6 +598,7 @@ export type CharacterUpdateWithoutSceneInput = {
   imgUrl?: Prisma.StringFieldUpdateOperationsInput | string
   xCor?: Prisma.FloatFieldUpdateOperationsInput | number
   yCor?: Prisma.FloatFieldUpdateOperationsInput | number
+  characterFound?: Prisma.CharacterFoundUpdateManyWithoutCharacterNestedInput
 }
 
 export type CharacterUncheckedUpdateWithoutSceneInput = {
@@ -528,6 +607,7 @@ export type CharacterUncheckedUpdateWithoutSceneInput = {
   imgUrl?: Prisma.StringFieldUpdateOperationsInput | string
   xCor?: Prisma.FloatFieldUpdateOperationsInput | number
   yCor?: Prisma.FloatFieldUpdateOperationsInput | number
+  characterFound?: Prisma.CharacterFoundUncheckedUpdateManyWithoutCharacterNestedInput
 }
 
 export type CharacterUncheckedUpdateManyWithoutSceneInput = {
@@ -539,6 +619,35 @@ export type CharacterUncheckedUpdateManyWithoutSceneInput = {
 }
 
 
+/**
+ * Count Type CharacterCountOutputType
+ */
+
+export type CharacterCountOutputType = {
+  characterFound: number
+}
+
+export type CharacterCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  characterFound?: boolean | CharacterCountOutputTypeCountCharacterFoundArgs
+}
+
+/**
+ * CharacterCountOutputType without action
+ */
+export type CharacterCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CharacterCountOutputType
+   */
+  select?: Prisma.CharacterCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * CharacterCountOutputType without action
+ */
+export type CharacterCountOutputTypeCountCharacterFoundArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.CharacterFoundWhereInput
+}
+
 
 export type CharacterSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -547,7 +656,9 @@ export type CharacterSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   imgUrl?: boolean
   xCor?: boolean
   yCor?: boolean
+  characterFound?: boolean | Prisma.Character$characterFoundArgs<ExtArgs>
   scene?: boolean | Prisma.SceneDefaultArgs<ExtArgs>
+  _count?: boolean | Prisma.CharacterCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["character"]>
 
 export type CharacterSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -581,7 +692,9 @@ export type CharacterSelectScalar = {
 
 export type CharacterOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "sceneId" | "name" | "imgUrl" | "xCor" | "yCor", ExtArgs["result"]["character"]>
 export type CharacterInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  characterFound?: boolean | Prisma.Character$characterFoundArgs<ExtArgs>
   scene?: boolean | Prisma.SceneDefaultArgs<ExtArgs>
+  _count?: boolean | Prisma.CharacterCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type CharacterIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   scene?: boolean | Prisma.SceneDefaultArgs<ExtArgs>
@@ -593,6 +706,7 @@ export type CharacterIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
 export type $CharacterPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Character"
   objects: {
+    characterFound: Prisma.$CharacterFoundPayload<ExtArgs>[]
     scene: Prisma.$ScenePayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -996,6 +1110,7 @@ readonly fields: CharacterFieldRefs;
  */
 export interface Prisma__CharacterClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  characterFound<T extends Prisma.Character$characterFoundArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Character$characterFoundArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CharacterFoundPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   scene<T extends Prisma.SceneDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.SceneDefaultArgs<ExtArgs>>): Prisma.Prisma__SceneClient<runtime.Types.Result.GetResult<Prisma.$ScenePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1430,6 +1545,30 @@ export type CharacterDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Int
    * Limit how many Characters to delete.
    */
   limit?: number
+}
+
+/**
+ * Character.characterFound
+ */
+export type Character$characterFoundArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CharacterFound
+   */
+  select?: Prisma.CharacterFoundSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CharacterFound
+   */
+  omit?: Prisma.CharacterFoundOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CharacterFoundInclude<ExtArgs> | null
+  where?: Prisma.CharacterFoundWhereInput
+  orderBy?: Prisma.CharacterFoundOrderByWithRelationInput | Prisma.CharacterFoundOrderByWithRelationInput[]
+  cursor?: Prisma.CharacterFoundWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.CharacterFoundScalarFieldEnum | Prisma.CharacterFoundScalarFieldEnum[]
 }
 
 /**

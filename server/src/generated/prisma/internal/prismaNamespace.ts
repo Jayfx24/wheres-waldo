@@ -399,7 +399,8 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 export const ModelName = {
   Scene: 'Scene',
   Character: 'Character',
-  Timer: 'Timer'
+  Timer: 'Timer',
+  CharacterFound: 'CharacterFound'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -415,7 +416,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "scene" | "character" | "timer"
+    modelProps: "scene" | "character" | "timer" | "characterFound"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -641,6 +642,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    CharacterFound: {
+      payload: Prisma.$CharacterFoundPayload<ExtArgs>
+      fields: Prisma.CharacterFoundFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CharacterFoundFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CharacterFoundPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CharacterFoundFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CharacterFoundPayload>
+        }
+        findFirst: {
+          args: Prisma.CharacterFoundFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CharacterFoundPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CharacterFoundFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CharacterFoundPayload>
+        }
+        findMany: {
+          args: Prisma.CharacterFoundFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CharacterFoundPayload>[]
+        }
+        create: {
+          args: Prisma.CharacterFoundCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CharacterFoundPayload>
+        }
+        createMany: {
+          args: Prisma.CharacterFoundCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CharacterFoundCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CharacterFoundPayload>[]
+        }
+        delete: {
+          args: Prisma.CharacterFoundDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CharacterFoundPayload>
+        }
+        update: {
+          args: Prisma.CharacterFoundUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CharacterFoundPayload>
+        }
+        deleteMany: {
+          args: Prisma.CharacterFoundDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CharacterFoundUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CharacterFoundUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CharacterFoundPayload>[]
+        }
+        upsert: {
+          args: Prisma.CharacterFoundUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CharacterFoundPayload>
+        }
+        aggregate: {
+          args: Prisma.CharacterFoundAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCharacterFound>
+        }
+        groupBy: {
+          args: Prisma.CharacterFoundGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CharacterFoundGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CharacterFoundCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CharacterFoundCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -705,10 +780,22 @@ export const TimerScalarFieldEnum = {
   id: 'id',
   sceneId: 'sceneId',
   startedAt: 'startedAt',
-  endedAt: 'endedAt'
+  endedAt: 'endedAt',
+  elapsedMs: 'elapsedMs',
+  completedCount: 'completedCount'
 } as const
 
 export type TimerScalarFieldEnum = (typeof TimerScalarFieldEnum)[keyof typeof TimerScalarFieldEnum]
+
+
+export const CharacterFoundScalarFieldEnum = {
+  id: 'id',
+  timerId: 'timerId',
+  characterId: 'characterId',
+  foundAt: 'foundAt'
+} as const
+
+export type CharacterFoundScalarFieldEnum = (typeof CharacterFoundScalarFieldEnum)[keyof typeof CharacterFoundScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -950,6 +1037,7 @@ export type GlobalOmitConfig = {
   scene?: Prisma.SceneOmit
   character?: Prisma.CharacterOmit
   timer?: Prisma.TimerOmit
+  characterFound?: Prisma.CharacterFoundOmit
 }
 
 /* Types for Logging */

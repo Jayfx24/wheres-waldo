@@ -53,7 +53,8 @@ export const AnyNull = runtime.AnyNull
 export const ModelName = {
   Scene: 'Scene',
   Character: 'Character',
-  Timer: 'Timer'
+  Timer: 'Timer',
+  CharacterFound: 'CharacterFound'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -97,10 +98,22 @@ export const TimerScalarFieldEnum = {
   id: 'id',
   sceneId: 'sceneId',
   startedAt: 'startedAt',
-  endedAt: 'endedAt'
+  endedAt: 'endedAt',
+  elapsedMs: 'elapsedMs',
+  completedCount: 'completedCount'
 } as const
 
 export type TimerScalarFieldEnum = (typeof TimerScalarFieldEnum)[keyof typeof TimerScalarFieldEnum]
+
+
+export const CharacterFoundScalarFieldEnum = {
+  id: 'id',
+  timerId: 'timerId',
+  characterId: 'characterId',
+  foundAt: 'foundAt'
+} as const
+
+export type CharacterFoundScalarFieldEnum = (typeof CharacterFoundScalarFieldEnum)[keyof typeof CharacterFoundScalarFieldEnum]
 
 
 export const SortOrder = {

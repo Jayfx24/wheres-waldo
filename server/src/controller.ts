@@ -5,6 +5,7 @@ import type {
   CharacterCoordinatesPayload,
   ScenePayload,
   SceneWithCharacterPayload,
+  TimerPayload,
 } from "@waldo/shared";
 import { inRange } from "./lib/utils.ts";
 import { prisma } from "./lib/prisma.ts";
@@ -56,8 +57,8 @@ export async function getScene(
 
   // save startId and start time in memory
   const timer = await gameService.startTimer(scene.id);
-  const startTime = performance.now()
-  const formattedTimer = {...timer, startTime}
+  const startTime = performance.now();
+  const formattedTimer = { ...timer, startTime };
 
   return sendSuccess(res, { ...scene, timer });
 }
@@ -70,11 +71,17 @@ export async function validateCoordinate(req: Request, res: Response) {
   if (!id || !characterId)
     throw new Error("sceneId and characterId must be included");
 
-  const body = req.body as CharacterCoordinatesPayload;
+  const { timerId, ...body } = req.body as CharacterCoordinatesPayload;
   const coordinates = await gameService.getCoordinates(characterId);
 
   if (!coordinates) throw new Error("CharacterId invalid");
   const isRange = inRange(coordinates, body);
+
+  if (isRange) {
+    await gameService.found({ characterId, timerId });
+    // throws if existing
+  }
+
   console.log({ isRange, coordinates, characterId });
 
   const data = isRange
@@ -92,4 +99,14 @@ export async function validateCoordinate(req: Request, res: Response) {
         },
       };
   return res.json(data);
+}
+
+export async function gameOver(req: Request, res: Response) {
+  const id = Number(req.params.id);
+  const timerId = req.params.timerId as TimerPayload["id"];
+
+  if (!id || !timerId) throw new Error("sceneId and timerId must be included");
+
+  const tCount = await gameService.timerFoundCount(timerId);
+  const SCount = await gameService.sceneCharactersCount(id);
 }

@@ -2,8 +2,8 @@ import type { CharacterCoordinatesPayload } from "@waldo/shared";
 import type { GameCoordinate } from "../types.ts";
 
 export const inRange = (
-  coors: GameCoordinate,
-  playerCoors: CharacterCoordinatesPayload,
+  coors: Omit<GameCoordinate, "timerId">,
+  playerCoors: Omit<CharacterCoordinatesPayload, "timerId">,
 ) => {
   const a = playerCoors.xCor - coors.xCor;
   const b = playerCoors.yCor - coors.yCor;

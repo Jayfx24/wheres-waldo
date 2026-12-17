@@ -2,15 +2,6 @@
 
 import z from "zod";
 
-export const CharacterCoordinates = z.object({
-  // id: z.number(),
-  xCor: z.number().min(0).max(1),
-  yCor: z.number().min(0).max(1),
-  radius: z.number().min(0).max(1),
-});
-
-export type CharacterCoordinatesPayload = z.infer<typeof CharacterCoordinates>;
-
 export const Scene = z.object({
   id: z.number(),
   title: z.string(),
@@ -22,11 +13,30 @@ export type ScenePayload = z.infer<typeof Scene>;
 export const Timer = z.object({
   id: z.uuid(),
   startedAt: z.date(),
-  sceneId: Scene.pick({ id: true }),
+  sceneId: Scene.shape.id,
   endedAt: z.date().nullable(),
+  elapsedMs: z.number(),
+  completedCount: z.number()
 });
 
-export const StartTimer = Timer.omit({ endedAt: true, sceneId: true });
+export type TimerPayload = z.infer<typeof Timer>;
+
+
+export const StartTimer = Timer.pick({ id: true, startedAt: true });
+
+
+export const CharacterCoordinates = z.object({
+  // id: z.number(),
+  xCor: z.number().min(0).max(1),
+  yCor: z.number().min(0).max(1),
+  radius: z.number().min(0).max(1),
+  timerId: Timer.shape.id
+});
+
+export type CharacterCoordinatesPayload = z.infer<typeof CharacterCoordinates>;
+
+
+
 
 
 export type StartTimerPayload = z.infer<typeof StartTimer>;
@@ -46,6 +56,10 @@ export const SceneWithCharacter = Scene.extend({
 });
 export type SceneWithCharacterPayload = z.infer<typeof SceneWithCharacter>;
 
+
+const GameEnd = z.object({
+  id: Timer.shape.id
+})
 // export interface ApiResponse<T> {
 //   success: boolean;
 //   data?: T;

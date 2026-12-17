@@ -14,7 +14,7 @@ export type CharacterProps = {
 
 export type SelectedCharactersProps = {
   id: CharacterPayload["id"];
-  coordinate: Omit<CharacterCoordinatesPayload, "radius">;
+  coordinate: Omit<CharacterCoordinatesPayload, "radius" | "timerId">;
 }[];
 
 export type Coordinate = { x: number; y: number };

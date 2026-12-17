@@ -35,6 +35,13 @@ const getScene = async (
   return data.data;
 };
 
+const endScene = async (
+  id: ScenePayload["id"],
+): Promise<SceneWithCharacterPayload> => {
+  const { data } = await axios.get(`/api/scenes/${id}`);
+  return data.data;
+};
+
 // const start = async (payload) => {
 //   const { data } = await axios.post(
 //     `/api/scenes/${payload.sceneId}/start`,

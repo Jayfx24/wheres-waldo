@@ -19,10 +19,7 @@ function App() {
     useState<SelectedCharactersProps>([]);
   const location = useLocation();
   const [timer, setTimer] = useState(0); //ms
-  // const [seconds, setSeconds] = useState(0);
-  // const [minutes, setMinutes] = useState(0);
-
-  //
+  const [isGameOver, setIsGameOver] = useState(false);
   const [toast, setToast] = useState<ToastData | null>(null);
   const [visible, setVisible] = useState(false);
 
@@ -56,7 +53,6 @@ function App() {
   useEffect(() => {
     const handleActive = () => {
       setIsActive(location.pathname.startsWith("/play"));
-    
     };
 
     handleActive();
@@ -73,6 +69,8 @@ function App() {
         setSelectedCharacters,
         setTimer,
         timer,
+        setIsGameOver,
+        isGameOver,
       }}
     >
       <ToastProvider value={{ showToast }}>
