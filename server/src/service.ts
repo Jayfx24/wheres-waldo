@@ -6,12 +6,15 @@ import type {
   TimerPayload,
 } from "@waldo/shared";
 import { prisma } from "./lib/prisma.ts";
+import { CustomError } from "./Error.ts";
 
 const getScenes = async () => {
   return await prisma.scene.findMany();
 };
 
-const getScene = async (id: number) : Promise<SceneWithCharacterPayload | null> => {
+const getScene = async (
+  id: number,
+): Promise<SceneWithCharacterPayload | null> => {
   return await prisma.scene.findUnique({
     where: { id },
 
@@ -77,21 +80,34 @@ const found = async ({
 }) => {
   // prisma transcation to check if it exists
   await prisma.$transaction(async (tx) => {
-    const existing = await tx.characterFound.findUnique({
-      where: {
-        timerId_characterId: {
-          timerId,
-          characterId,
-        },
-      },
-    });
-    if (existing) {
-      throw new Error("timerId and characterId already exists for this scene");
-    }
+    await characterAlreadyExists({ characterId, timerId });
 
-   await tx.characterFound.create({ data: { timerId, characterId } });
-  
+    await tx.characterFound.create({ data: { timerId, characterId } });
   });
+};
+
+const characterAlreadyExists = async ({
+  characterId,
+  timerId,
+}: {
+  characterId: CharacterPayload["id"];
+  timerId: TimerPayload["id"];
+}) => {
+  const existing = await prisma.characterFound.findUnique({
+    where: {
+      timerId_characterId: {
+        timerId,
+        characterId,
+      },
+    },
+  });
+  if (existing) {
+    throw new CustomError(
+      "timerId and characterId already exists for this scene",
+      409,
+      "ALREADY_EXISTS",
+    );
+  }
 };
 
 const timerFoundCount = async (timerId: TimerPayload["id"]) => {
@@ -105,7 +121,6 @@ const sceneCharactersCount = async (sceneId: ScenePayload["id"]) => {
   return await prisma.character.count({ where: { sceneId } });
 };
 
-
 export const gameService = {
   getScene,
   getScenes,
@@ -114,6 +129,7 @@ export const gameService = {
   startTimer,
   endTimer,
   found,
+  characterAlreadyExists,
   timerFoundCount,
   timerFound,
   sceneCharactersCount,

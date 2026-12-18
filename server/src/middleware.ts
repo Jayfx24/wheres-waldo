@@ -1,13 +1,26 @@
 import type { Request, Response, NextFunction } from "express";
+import type { AppError } from "./Error.ts";
 
-function errorHandler(
+export function errorHandler(
   err: Error,
   req: Request,
   res: Response,
-  next: NextFunction,
+  _next: NextFunction,
 ) {
-  if (res.headersSent) {
-    return next(err);
+  if ("statusCode" in err && "code" in err) {
+    const appError = err as AppError;
+    return res.status(appError.statusCode).json({
+      error: {
+        message: appError.message,
+        code: appError.code,
+        ...(appError.details ? { details: appError.details } : {}),
+      },
+    });
   }
-  res.status(500).send("Something went wrong.");
+  return res.status(500).json({
+    error: {
+      message: "Internal server error",
+      code: "INTERNAL_ERROR",
+    },
+  });
 }

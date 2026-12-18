@@ -10,6 +10,7 @@ import type {
 } from "@waldo/shared";
 import { inRange } from "./lib/utils.ts";
 import { prisma } from "./lib/prisma.ts";
+import { CustomError, NotFoundError } from "./Error.ts";
 
 function sendSuccess<T>(res: Response<ApiResponse<T>>, data: T, status = 200) {
   return res.status(status).json({
@@ -50,7 +51,8 @@ export async function getScene(
 ) {
   // prefer thumbnail
   const id = Number(req.params.id);
-  if (!id) throw new Error("sceneId must be included");
+  if (!id)
+    throw new CustomError("sceneId must be included", 400, "BAD_REQUEST");
 
   const scene = await gameService.getScene(id);
 
@@ -68,17 +70,23 @@ export async function validateCoordinate(req: Request, res: Response) {
   const characterId = Number(req.params.characterId);
 
   if (!id || !characterId)
-    throw new Error("sceneId and characterId must be included");
+    throw new CustomError(
+      "sceneId and characterId must be included",
+      400,
+      "BAD_REQUEST",
+    );
 
   const { timerId, ...body } = req.body as CharacterCoordinatesPayload;
   const coordinates = await gameService.getCoordinates(characterId);
-
-  if (!coordinates) throw new Error("CharacterId invalid");
+  
+  await gameService.characterAlreadyExists({characterId,timerId}) // throws if already exist
+  
+  if (!coordinates) throw new NotFoundError("Character coordinates not found");
   const isRange = inRange(coordinates, body);
 
   if (isRange) {
     await gameService.found({ characterId, timerId });
-   console.log({characterId, timerId})
+    console.log({ characterId, timerId });
     // throws if existing
   }
 
@@ -104,20 +112,25 @@ export async function gameOver(req: Request, res: Response<EndGamePayload>) {
   const id = Number(req.params.id);
   const timerId = req.params.timerId as TimerPayload["id"];
 
-  if (!id || !timerId) throw new Error("sceneId and timerId must be included");
+  if (!id || !timerId)
+    throw new CustomError(
+      "sceneId and timerId must be included",
+      400,
+      "BAD_REQUEST",
+    );
+
   const timer = await gameService.getTimer(timerId); // TODO: add status to timer and check if not completed
 
-  if (!timer) throw new Error("Timer not found");
+  if (!timer) throw new NotFoundError("Timer not found");
 
-    
-  const f = await gameService.timerFound(timerId)
-  console.log({f})
+  const f = await gameService.timerFound(timerId);
+  console.log({ f });
   const [tCount, SCount] = await Promise.all([
     gameService.timerFoundCount(timerId),
     gameService.sceneCharactersCount(id),
   ]);
 
-  console.log({tCount,SCount})
+  console.log({ tCount, SCount });
   if (tCount === SCount) {
     // end timer
 

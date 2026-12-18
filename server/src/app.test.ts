@@ -5,13 +5,10 @@ import { prisma } from "./lib/prisma.ts";
 // import main from "./script.temp.ts";
 import { seed } from "./script.temp.ts";
 
-import { describe, beforeEach, it, expect, beforeAll } from "vitest";
+import { describe, beforeEach, it, expect } from "vitest";
 import { gameService } from "./service.ts";
-import type {
-  EndGamePayload,
-  ScenePayload,
-  SceneWithCharacterAndTimerPayload,
-} from "@waldo/shared";
+import type { EndGamePayload, ScenePayload } from "@waldo/shared";
+import { errorHandler } from "./middleware.ts";
 
 const app: Express = express();
 
@@ -170,51 +167,47 @@ describe("Game API integration tests", () => {
       expect(finalData.gameOver).toBe(false);
     });
 
-    // it("should not record the same character twice", async () => {
-    //   const scene: ScenePayload = await prisma.scene.findFirstOrThrow();
-    //   const character = await prisma.character.findFirstOrThrow({
-    //     where: {
-    //       sceneId: scene.id,
-    //     },
-    //     omit: {
-    //       xCor: false,
-    //       yCor: false,
-    //     },
-    //   });
+    it("should not record the same character twice", async () => {
+      const scene: ScenePayload = await prisma.scene.findFirstOrThrow();
+      const character = await prisma.character.findFirstOrThrow({
+        where: {
+          sceneId: scene.id,
+        },
+        omit: {
+          xCor: false,
+          yCor: false,
+        },
+      });
 
-    //   const startRes = await request(app)
-    //     .get(`/scenes/${scene.id}`)
-    //     .expect(200);
-    //   const startData = startRes.body.data;
+      const startRes = await request(app)
+        .get(`/scenes/${scene.id}`)
+        .expect(200);
+      const startData = startRes.body.data;
 
-    //   const timerId = startData.timer.id;
+      const timerId = startData.timer.id;
 
-    //   // first char
+     
+      const payload = {
+        xCor: character.xCor,
+        yCor: character.yCor,
+        radius: 0,
+        timerId,
+      };
 
-    //   await request(app).post(`/scenes/${scene.id}/end/${character.id}`).send({
-    //     xCor: character.xCor,
-    //     yCor: character.yCor,
-    //     radius: 0,
-    //     timerId,
-    //   });
+      await Promise.all([
+        request(app)
+          .post(`/scenes/${scene.id}/game/${character.id}`)
+          .send(payload),
 
-    //   await request(app).post(`/scenes/${scene.id}/end/${character.id}`).send({
-    //     xCor: character.xCor,
-    //     yCor: character.yCor,
-    //     radius: 0,
-    //     timerId,
-    //   }).expect(404); //express err handler
+        request(app)
+          .post(`/scenes/${scene.id}/game/${character.id}`)
+          .send(payload)
+          .expect(409), //express err handler
+      ]);
 
-    //   // const finalRes = await request(app)
-    //   //   .post(`/scenes/${scene.id}/end/${timerId}`)
-    //   //   .send({});
-
-    //   // const finalData: EndGamePayload = finalRes.body.data;
-    //   // console.log({ finalData });
-    //   // expect(finalData.gameOver).toBe(false);
-    // });
-
-    // start a game
-    // send all the appropriate coordinates
+     
+    });
   });
 });
+
+app.use(errorHandler);
