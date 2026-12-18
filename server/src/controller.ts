@@ -58,8 +58,6 @@ export async function getScene(
 
   // save startId and start time in memory
   const timer = await gameService.startTimer(scene.id);
-  const startTime = performance.now();
- 
 
   return sendSuccess(res, { ...scene, timer });
 }
@@ -80,6 +78,7 @@ export async function validateCoordinate(req: Request, res: Response) {
 
   if (isRange) {
     await gameService.found({ characterId, timerId });
+   console.log({characterId, timerId})
     // throws if existing
   }
 
@@ -110,11 +109,15 @@ export async function gameOver(req: Request, res: Response<EndGamePayload>) {
 
   if (!timer) throw new Error("Timer not found");
 
+    
+  const f = await gameService.timerFound(timerId)
+  console.log({f})
   const [tCount, SCount] = await Promise.all([
-    await gameService.timerFoundCount(timerId),
-    await gameService.sceneCharactersCount(id),
+    gameService.timerFoundCount(timerId),
+    gameService.sceneCharactersCount(id),
   ]);
 
+  console.log({tCount,SCount})
   if (tCount === SCount) {
     // end timer
 

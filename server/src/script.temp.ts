@@ -59,12 +59,12 @@ async function main() {
 }
 
 export async function seed (){
-  main()
+  await main()
     .then(async () => {
       await prisma.$disconnect();
     })
     .catch(async (e) => {
-      console.error(e);
+      console.error(e, " SEED ERROR");
       await prisma.$disconnect();
       process.exit(1);
     });

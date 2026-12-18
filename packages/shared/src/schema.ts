@@ -54,9 +54,16 @@ export type CharacterPayload = z.infer<typeof Character>;
 
 export const SceneWithCharacter = Scene.extend({
   character: Character.array(),
-  timer : StartTimer
+  
 });
 export type SceneWithCharacterPayload = z.infer<typeof SceneWithCharacter>;
+
+export const SceneWithCharacterAndTimer = Scene.extend({
+  character: Character.array(),
+  timer : StartTimer
+});
+export type SceneWithCharacterAndTimerPayload = z.infer<typeof SceneWithCharacterAndTimer>;
+
 
 
 

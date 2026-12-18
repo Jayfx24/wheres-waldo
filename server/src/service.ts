@@ -2,6 +2,7 @@ import type {
   CharacterPayload,
   EndTimerPayload,
   ScenePayload,
+  SceneWithCharacterPayload,
   TimerPayload,
 } from "@waldo/shared";
 import { prisma } from "./lib/prisma.ts";
@@ -10,7 +11,7 @@ const getScenes = async () => {
   return await prisma.scene.findMany();
 };
 
-const getScene = async (id: number) => {
+const getScene = async (id: number) : Promise<SceneWithCharacterPayload | null> => {
   return await prisma.scene.findUnique({
     where: { id },
 
@@ -88,7 +89,8 @@ const found = async ({
       throw new Error("timerId and characterId already exists for this scene");
     }
 
-    tx.characterFound.create({ data: { timerId, characterId } });
+   await tx.characterFound.create({ data: { timerId, characterId } });
+  
   });
 };
 
@@ -96,6 +98,9 @@ const timerFoundCount = async (timerId: TimerPayload["id"]) => {
   return await prisma.characterFound.count({ where: { timerId } });
 };
 
+const timerFound = async (timerId: TimerPayload["id"]) => {
+  return await prisma.characterFound.findMany({ where: { timerId } });
+};
 const sceneCharactersCount = async (sceneId: ScenePayload["id"]) => {
   return await prisma.character.count({ where: { sceneId } });
 };
@@ -110,5 +115,6 @@ export const gameService = {
   endTimer,
   found,
   timerFoundCount,
+  timerFound,
   sceneCharactersCount,
 };
