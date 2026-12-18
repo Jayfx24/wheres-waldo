@@ -17,7 +17,7 @@ const confirmSelection = async (payload: OnConfirmProps) => {
   // scene and char id
   console.log({ payload });
   const { data } = await axios.post(
-    `/api/scenes/${payload.sceneId}/${payload.characterId}`,
+    `/api/scenes/${payload.sceneId}/game/${payload.characterId}`,
     payload.coordinates,
   );
   return data?.data;
@@ -35,8 +35,9 @@ const getScene = async (
   return data.data;
 };
 
-const endScene = async (
+const gameOver = async (
   id: ScenePayload["id"],
+  timerId: 
 ): Promise<SceneWithCharacterPayload> => {
   const { data } = await axios.get(`/api/scenes/${id}`);
   return data.data;

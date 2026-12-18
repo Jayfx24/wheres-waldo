@@ -23,6 +23,8 @@ export type TimerPayload = z.infer<typeof Timer>;
 
 
 export const StartTimer = Timer.pick({ id: true, startedAt: true });
+export const EndTimer = Timer.pick({ id: true, endedAt: true, elapsedMs:true });
+export type EndTimerPayload = z.infer<typeof EndTimer>;
 
 
 export const CharacterCoordinates = z.object({
@@ -57,9 +59,15 @@ export const SceneWithCharacter = Scene.extend({
 export type SceneWithCharacterPayload = z.infer<typeof SceneWithCharacter>;
 
 
-const GameEnd = z.object({
-  id: Timer.shape.id
+
+export const EndGame = z.object({
+  gameOver: z.boolean(),
+  timer: Timer
 })
+
+export type EndGamePayload = z.infer<typeof EndGame>
+
+
 // export interface ApiResponse<T> {
 //   success: boolean;
 //   data?: T;

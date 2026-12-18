@@ -6,7 +6,7 @@ const router = Router();
 
 router.get("/scenes", getScenes);
 router.get("/scenes/:id", getScene);
-router.post("/scenes/:id/:characterId",validate(CharacterCoordinates), validateCoordinate);
-router.post("/scenes/:id/:timerId",validate(CharacterCoordinates), gameOver);
+router.post("/scenes/:id/game/:characterId",validate(CharacterCoordinates), validateCoordinate);
+router.post("/scenes/:id/game/:timerId", gameOver);
 
 export default router;

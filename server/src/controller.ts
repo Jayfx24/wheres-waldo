@@ -3,6 +3,7 @@ import { gameService } from "./service.js";
 import type {
   ApiResponse,
   CharacterCoordinatesPayload,
+  EndGamePayload,
   ScenePayload,
   SceneWithCharacterPayload,
   TimerPayload,
@@ -58,7 +59,7 @@ export async function getScene(
   // save startId and start time in memory
   const timer = await gameService.startTimer(scene.id);
   const startTime = performance.now();
-  const formattedTimer = { ...timer, startTime };
+ 
 
   return sendSuccess(res, { ...scene, timer });
 }
@@ -86,7 +87,6 @@ export async function validateCoordinate(req: Request, res: Response) {
 
   const data = isRange
     ? {
-        success: true,
         data: {
           isCorrect: true,
         },
@@ -101,12 +101,38 @@ export async function validateCoordinate(req: Request, res: Response) {
   return res.json(data);
 }
 
-export async function gameOver(req: Request, res: Response) {
+export async function gameOver(req: Request, res: Response<EndGamePayload>) {
   const id = Number(req.params.id);
   const timerId = req.params.timerId as TimerPayload["id"];
 
   if (!id || !timerId) throw new Error("sceneId and timerId must be included");
+  const timer = await gameService.getTimer(timerId); // TODO: add status to timer and check if not completed
 
-  const tCount = await gameService.timerFoundCount(timerId);
-  const SCount = await gameService.sceneCharactersCount(id);
+  if (!timer) throw new Error("Timer not found");
+
+  const [tCount, SCount] = await Promise.all([
+    await gameService.timerFoundCount(timerId),
+    await gameService.sceneCharactersCount(id),
+  ]);
+
+  if (tCount === SCount) {
+    // end timer
+
+    const endedAt = new Date();
+    const elapsedMs = endedAt.getTime() - new Date(timer.startedAt).getTime();
+    const updatedTimer = await gameService.endTimer({
+      id: timerId,
+      endedAt,
+      elapsedMs,
+    });
+    return sendSuccess(res, {
+      gameOver: true,
+      timer: updatedTimer,
+    });
+  } else {
+    return sendSuccess(res, {
+      gameOver: false,
+      timer,
+    });
+  }
 }

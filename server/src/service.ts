@@ -1,5 +1,6 @@
 import type {
   CharacterPayload,
+  EndTimerPayload,
   ScenePayload,
   TimerPayload,
 } from "@waldo/shared";
@@ -34,10 +35,10 @@ const getCoordinates = async (id: number) => {
   });
 };
 
-const startTimer = async (id: ScenePayload["id"]) => {
+const startTimer = async (sceneId: ScenePayload["id"]) => {
   return await prisma.timer.create({
     data: {
-      sceneId: id,
+      sceneId,
       startedAt: new Date(),
     },
     omit: {
@@ -47,6 +48,25 @@ const startTimer = async (id: ScenePayload["id"]) => {
   });
 };
 
+const endTimer = async ({ id, elapsedMs, endedAt }: EndTimerPayload) => {
+  return await prisma.timer.update({
+    where: {
+      id,
+    },
+    data: {
+      elapsedMs,
+      endedAt,
+    },
+  });
+};
+
+const getTimer = async (id: TimerPayload["id"]) => {
+  return await prisma.timer.findUnique({
+    where: {
+      id,
+    },
+  });
+};
 const found = async ({
   characterId,
   timerId,
@@ -79,12 +99,16 @@ const timerFoundCount = async (timerId: TimerPayload["id"]) => {
 const sceneCharactersCount = async (sceneId: ScenePayload["id"]) => {
   return await prisma.character.count({ where: { sceneId } });
 };
+
+
 export const gameService = {
   getScene,
   getScenes,
   getCoordinates,
+  getTimer,
   startTimer,
+  endTimer,
   found,
   timerFoundCount,
-  sceneCharactersCount
+  sceneCharactersCount,
 };
