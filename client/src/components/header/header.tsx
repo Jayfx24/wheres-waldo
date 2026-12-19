@@ -15,7 +15,7 @@ export function Header() {
           <div className="flex a-center gap-3">
             {characters?.map((avatar) => {
               const selected = selectedMap.get(avatar.id);
-              console.log({ selected, selectedCharacters, selectedMap });
+              // console.log({ selected, selectedCharacters, selectedMap });
 
               return (
                 <div key={avatar.id} className="flex a-center flex-y">

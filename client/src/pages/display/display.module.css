@@ -8,6 +8,11 @@
     object-fit: contain;
 }
 
+.sceneWrapper {
+    /* max-width: 1000px;
+    margin-inline: auto; */
+}
+
 
 .circle {
     position: absolute;

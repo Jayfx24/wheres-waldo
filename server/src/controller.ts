@@ -122,9 +122,9 @@ export async function gameOver(req: Request, res: Response<EndGamePayload>) {
   const timer = await gameService.getTimer(timerId); // TODO: add status to timer and check if not completed
 
   if (!timer) throw new NotFoundError("Timer not found");
+  if (timer.endedAt || timer.elapsedMs) throw new CustomError("Timer completed already",409,'ALREADY_EXISTS')
 
-  const f = await gameService.timerFound(timerId);
-  console.log({ f });
+ 
   const [tCount, SCount] = await Promise.all([
     gameService.timerFoundCount(timerId),
     gameService.sceneCharactersCount(id),

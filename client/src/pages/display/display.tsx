@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { DropMenu } from "../../components/dropmenu/drop-menu";
 import { useGame } from "../../context/GameProvider";
 import { MapPin } from "lucide-react";
-import type { CharacterPayload, ScenePayload } from "@waldo/shared";
+import type { CharacterPayload } from "@waldo/shared";
 import { service } from "../../service";
 import { useToast } from "../../components/toast/ToastProvider";
 import type { sceneLoader } from "../../loader";
@@ -17,6 +17,7 @@ export function Display() {
   const [dropMenuCoordinate, setDropMenuCoordinate] = useState({ x: 0, y: 0 });
   const [clickCoordinate, setClickCoordinate] = useState({ x: 0, y: 0 });
   const [visibility, setVisibility] = useState(false);
+  const [serverElapsed, setServerElapsed] = useState(0);
 
   const [normalizedCoordinate, setNormalizedCoordinates] = useState({
     normalizedX: 0,
@@ -31,7 +32,7 @@ export function Display() {
     setCharacters,
     timer,
     isGameOver,
-    setIsGameOver
+    setIsGameOver,
   } = useGame();
   const scene = useLoaderData<typeof sceneLoader>();
 
@@ -42,36 +43,40 @@ export function Display() {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const { showToast } = useToast();
 
-  console.log({ scene });
+  // console.log({ scene });
 
   const openDialog = () => dialogRef && dialogRef.current?.showModal();
   const closeDialog = () => dialogRef && dialogRef.current?.close();
 
- 
   useEffect(() => {
-    const elapsedTime = Date.now() - new Date(scene.timer.startedAt).getTime(); //serverNow
-    setTimer(performance.now()-elapsedTime)
- 
-  }, [scene,setTimer,isGameOver]);
+    const start = performance.now();
+    // const elapsedTime = Date.now() - new Date(scene.timer.startedAt).getTime(); //TODO: serverNow
+
+    setTimer(start);
+  }, [setTimer]);
 
   useEffect(() => {
     setCharacters(scene.character);
   }, [scene, setCharacters]);
 
+  const isComplete =
+    characters.length > 1 && selectedCharacters.length === characters.length;
+
   useEffect(() => {
-    const onConfirm = () => {
-      if (
-        characters.length > 1 &&
-        selectedCharacters.length === characters.length
-      ) {
-        setIsGameOver(false);
-        // stop timer
-        console.log({ selectedCharacters, characters });
-        openDialog();
+    const verifyGameOver = async () => {
+      if (isComplete) {
+        setIsGameOver(true);
+        const isOver = await service.gameOver(scene.id, scene.timer.id);
+
+        if (isOver.gameOver) {
+          setServerElapsed(isOver.timer.elapsedMs);
+          return openDialog();
+        }
       }
     };
-    onConfirm();
-  }, [setIsGameOver, characters, selectedCharacters]);
+
+    verifyGameOver();
+  }, [setIsGameOver, setServerElapsed, scene, isComplete]);
   const handleCoordinate = (e: React.PointerEvent<HTMLImageElement>) => {
     console.log(rect);
 
@@ -132,7 +137,7 @@ export function Display() {
         xCor: normalizedX,
         yCor: normalizedY,
         radius: normalizedRadius,
-        timerId: scene.timer.id
+        timerId: scene.timer.id,
       },
       characterId,
       sceneId: scene.id,
@@ -155,9 +160,11 @@ export function Display() {
       ]);
 
       const character = characters.find((c) => c.id === characterId);
-      return showToast(`${character?.name} spotted successfully`, "success");
+      showToast(`${character?.name} spotted successfully`, "success");
+      return;
     }
 
+    // If selected count matches scene characters count
     return showToast(`wrong selection`, "error");
   };
 
@@ -170,15 +177,12 @@ export function Display() {
     console.log(...data);
   };
 
-
   const boundingBox = () => {
     if (sceneRef.current) {
       setRect(sceneRef.current.getBoundingClientRect());
       setVisibility(true);
     }
   };
-
-
 
   return (
     <section>
@@ -202,7 +206,7 @@ export function Display() {
           </div>
         )}
 
-        <div className="">
+        <div className={styles.sceneWrapper}>
           <img
             src={scene?.imgUrl}
             alt={scene?.title}
@@ -238,7 +242,9 @@ export function Display() {
         </div>
         <dialog ref={dialogRef}>
           {/* get finial score from server */}
-          <span>Your time score is {formatMsToMinutesAndSeconds(timer)} </span>
+          <span>
+            Your time score is {formatMsToMinutesAndSeconds(serverElapsed)}{" "}
+          </span>
 
           <form onSubmit={handleSubmit}>
             <div className="form-group">
