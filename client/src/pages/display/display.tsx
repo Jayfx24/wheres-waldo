@@ -9,13 +9,14 @@ import { service } from "../../service";
 import { useToast } from "../../components/toast/ToastProvider";
 import type { sceneLoader } from "../../loader";
 import { formatMsToMinutesAndSeconds } from "../../utils";
+import clsx from "clsx";
 
 // BUG: Upon refresh it loses data in useLocation
 export function Display() {
   const [rect, setRect] = useState<DOMRect | null>(null);
-  const [targetCoordinate, setTargetCoordinate] = useState({ x: 0, y: 0 });
+  const [circleCoordinate, setCircleCoordinate] = useState({ x: 0, y: 0 });
   const [dropMenuCoordinate, setDropMenuCoordinate] = useState({ x: 0, y: 0 });
-  const [clickCoordinate, setClickCoordinate] = useState({ x: 0, y: 0 });
+  const [markerCoordinate, setMarkerCoordinate] = useState({ x: 0, y: 0 });
   const [visibility, setVisibility] = useState(false);
   const [serverElapsed, setServerElapsed] = useState(0);
 
@@ -30,16 +31,15 @@ export function Display() {
     setSelectedCharacters,
     setTimer,
     setCharacters,
-    timer,
-    isGameOver,
     setIsGameOver,
   } = useGame();
   const scene = useLoaderData<typeof sceneLoader>();
 
   const location = useLocation();
+  const parentRef = useRef<HTMLDivElement | null>(null);
   const sceneRef = useRef<HTMLImageElement | null>(null);
-  const targetRef = useRef<HTMLSpanElement | null>(null);
-  const selectedMap = new Map(selectedCharacters.map((c) => [c.id, c]));
+  const circleRef = useRef<HTMLDivElement | null>(null);
+  const selectedMarker = new Map(selectedCharacters.map((c) => [c.id, c]));
   const dialogRef = useRef<HTMLDialogElement>(null);
   const { showToast } = useToast();
 
@@ -80,35 +80,40 @@ export function Display() {
   const handleCoordinate = (e: React.PointerEvent<HTMLImageElement>) => {
     console.log(rect);
 
-    if (!rect) throw new Error("bounding cors needed");
-
-    const targetCircle = targetRef.current;
+    const parentRect = parentRef.current?.getBoundingClientRect();
+    if (!rect || !parentRect) throw new Error("bounding cors needed");
+    console.log({ rect });
+    const targetCircle = circleRef.current;
 
     if (!targetCircle || !scene) return;
-    const x = e.clientX - rect.x;
-    const y = e.clientY - rect.y;
+    const sceneX = e.clientX - rect.x;
+    const sceneY = e.clientY - rect.y;
+
+    const offsetX = rect.x - parentRect.x;
+    const offsetY = rect.y - parentRect.y;
 
     const circleStyle = getComputedStyle(targetCircle);
+    console.log({ offsetX });
 
     const sceneWidth = rect.width;
     const circleWidth = parseFloat(circleStyle.width);
-    // normalize db
-
-    // const targetX = 0.5292096219931272;
-    // const targetY = 0.15893470790378006;
-
+    const sceneOffsetX = sceneX + offsetX;
+    const sceneOffsetY = sceneY + offsetY;
     // normalize click
-    const normalizedX = x / rect.width;
-    const normalizedY = y / rect.width;
+    const normalizedX = sceneX / rect.width;
+    const normalizedY = sceneY / rect.width;
 
-    const circleX = x - circleWidth / 2;
-    const circleY = y - circleWidth / 2;
+    const circleX = sceneOffsetX - circleWidth / 2;
+    const circleY = sceneOffsetY - circleWidth / 2;
 
-    const dropMenuX = x + circleWidth / 2;
-    const dropMenuY = y + circleWidth / 5;
+    console.log({ sceneX, circleX, sceneY, circleY });
+    console.log({ x: e.clientX, ey: e.clientY });
 
-    setClickCoordinate({ x, y });
-    setTargetCoordinate({ x: circleX, y: circleY });
+    const dropMenuX = sceneOffsetX + circleWidth / 2;
+    const dropMenuY = sceneOffsetY + circleWidth / 5;
+
+    setMarkerCoordinate({ x: sceneOffsetX, y: sceneOffsetY });
+    setCircleCoordinate({ x: circleX, y: circleY });
 
     const border = parseFloat(circleStyle.borderWidth);
     const radius = (circleWidth - border * 2) / 2;
@@ -153,8 +158,8 @@ export function Display() {
         {
           id: characterId,
           coordinate: {
-            xCor: clickCoordinate.x,
-            yCor: clickCoordinate.y,
+            xCor: markerCoordinate.x,
+            yCor: markerCoordinate.y,
           },
         },
       ]);
@@ -186,17 +191,17 @@ export function Display() {
 
   return (
     <section>
-      <div className={styles.base}>
+      <div className={styles.base} ref={parentRef}>
         {visibility && (
-          <div className="">
-            <span
+          <div className={styles.utils}>
+            <div
               className={styles.circle}
-              ref={targetRef}
+              ref={circleRef}
               style={{
-                left: targetCoordinate.x,
-                top: targetCoordinate.y,
+                left: circleCoordinate.x,
+                top: circleCoordinate.y,
               }}
-            ></span>
+            ></div>
             {
               <DropMenu
                 positioning={dropMenuCoordinate}
@@ -205,7 +210,6 @@ export function Display() {
             }
           </div>
         )}
-
         <div className={styles.sceneWrapper}>
           <img
             src={scene?.imgUrl}
@@ -217,9 +221,9 @@ export function Display() {
             ref={sceneRef}
           />
         </div>
-        <div className="pins" style={{}}>
+        <div className={clsx("flex", styles.marker)} style={{}}>
           {characters.map((c) => {
-            const selected = selectedMap.get(c.id);
+            const selected = selectedMarker.get(c.id);
 
             if (selected) {
               return (
@@ -237,7 +241,7 @@ export function Display() {
               );
             }
 
-            return <MapPin key={c.id} className="hide" />;
+            return <MapPin key={c.id} className="" />;
           })}
         </div>
         <dialog ref={dialogRef}>
