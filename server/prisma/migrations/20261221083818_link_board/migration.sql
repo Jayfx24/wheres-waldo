@@ -1,0 +1,2 @@
+-- AlterTable
+ALTER TABLE "Leaderboard" ALTER COLUMN "completedAt" SET DEFAULT CURRENT_TIMESTAMP;

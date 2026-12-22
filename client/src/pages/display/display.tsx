@@ -10,6 +10,7 @@ import { useToast } from "../../components/toast/ToastProvider";
 import type { sceneLoader } from "../../loader";
 import { formatMsToMinutesAndSeconds } from "../../utils";
 import clsx from "clsx";
+import { Leaderboard } from "../../components/leaderboard";
 
 // BUG: Upon refresh it loses data in useLocation
 export function Display() {
@@ -33,7 +34,7 @@ export function Display() {
     setCharacters,
     setIsGameOver,
   } = useGame();
-  const scene = useLoaderData<typeof sceneLoader>();
+  const {scene, leaderboard} = useLoaderData<typeof sceneLoader>();
 
   const location = useLocation();
   const parentRef = useRef<HTMLDivElement | null>(null);
@@ -192,24 +193,25 @@ export function Display() {
   return (
     <section>
       <div className={styles.base} ref={parentRef}>
-        {visibility && (
-          <div className={styles.utils}>
-            <div
-              className={styles.circle}
-              ref={circleRef}
-              style={{
-                left: circleCoordinate.x,
-                top: circleCoordinate.y,
-              }}
-            ></div>
-            {
+        <div className={styles.utils}>
+          {visibility && (
+            <>
+              <div
+                className={styles.circle}
+                ref={circleRef}
+                style={{
+                  left: circleCoordinate.x,
+                  top: circleCoordinate.y,
+                }}
+              ></div>
+
               <DropMenu
                 positioning={dropMenuCoordinate}
                 onConfirm={onConfirm}
               />
-            }
-          </div>
-        )}
+            </>
+          )}
+        </div>
         <div className={styles.sceneWrapper}>
           <img
             src={scene?.imgUrl}
@@ -262,6 +264,7 @@ export function Display() {
             <button type="submit">Save</button>
           </form>
         </dialog>
+      <Leaderboard data={leaderboard}/>
       </div>
     </section>
   );

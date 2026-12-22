@@ -29,13 +29,11 @@ export type AggregateTimer = {
 export type TimerAvgAggregateOutputType = {
   sceneId: number | null
   elapsedMs: number | null
-  completedCount: number | null
 }
 
 export type TimerSumAggregateOutputType = {
   sceneId: number | null
   elapsedMs: number | null
-  completedCount: number | null
 }
 
 export type TimerMinAggregateOutputType = {
@@ -43,8 +41,8 @@ export type TimerMinAggregateOutputType = {
   sceneId: number | null
   startedAt: Date | null
   endedAt: Date | null
+  status: $Enums.Status | null
   elapsedMs: number | null
-  completedCount: number | null
 }
 
 export type TimerMaxAggregateOutputType = {
@@ -52,8 +50,8 @@ export type TimerMaxAggregateOutputType = {
   sceneId: number | null
   startedAt: Date | null
   endedAt: Date | null
+  status: $Enums.Status | null
   elapsedMs: number | null
-  completedCount: number | null
 }
 
 export type TimerCountAggregateOutputType = {
@@ -61,8 +59,8 @@ export type TimerCountAggregateOutputType = {
   sceneId: number
   startedAt: number
   endedAt: number
+  status: number
   elapsedMs: number
-  completedCount: number
   _all: number
 }
 
@@ -70,13 +68,11 @@ export type TimerCountAggregateOutputType = {
 export type TimerAvgAggregateInputType = {
   sceneId?: true
   elapsedMs?: true
-  completedCount?: true
 }
 
 export type TimerSumAggregateInputType = {
   sceneId?: true
   elapsedMs?: true
-  completedCount?: true
 }
 
 export type TimerMinAggregateInputType = {
@@ -84,8 +80,8 @@ export type TimerMinAggregateInputType = {
   sceneId?: true
   startedAt?: true
   endedAt?: true
+  status?: true
   elapsedMs?: true
-  completedCount?: true
 }
 
 export type TimerMaxAggregateInputType = {
@@ -93,8 +89,8 @@ export type TimerMaxAggregateInputType = {
   sceneId?: true
   startedAt?: true
   endedAt?: true
+  status?: true
   elapsedMs?: true
-  completedCount?: true
 }
 
 export type TimerCountAggregateInputType = {
@@ -102,8 +98,8 @@ export type TimerCountAggregateInputType = {
   sceneId?: true
   startedAt?: true
   endedAt?: true
+  status?: true
   elapsedMs?: true
-  completedCount?: true
   _all?: true
 }
 
@@ -198,8 +194,8 @@ export type TimerGroupByOutputType = {
   sceneId: number
   startedAt: Date
   endedAt: Date | null
+  status: $Enums.Status
   elapsedMs: number
-  completedCount: number
   _count: TimerCountAggregateOutputType | null
   _avg: TimerAvgAggregateOutputType | null
   _sum: TimerSumAggregateOutputType | null
@@ -230,8 +226,8 @@ export type TimerWhereInput = {
   sceneId?: Prisma.IntFilter<"Timer"> | number
   startedAt?: Prisma.DateTimeFilter<"Timer"> | Date | string
   endedAt?: Prisma.DateTimeNullableFilter<"Timer"> | Date | string | null
+  status?: Prisma.EnumStatusFilter<"Timer"> | $Enums.Status
   elapsedMs?: Prisma.IntFilter<"Timer"> | number
-  completedCount?: Prisma.IntFilter<"Timer"> | number
   characterFound?: Prisma.CharacterFoundListRelationFilter
   scene?: Prisma.XOR<Prisma.SceneScalarRelationFilter, Prisma.SceneWhereInput>
 }
@@ -241,8 +237,8 @@ export type TimerOrderByWithRelationInput = {
   sceneId?: Prisma.SortOrder
   startedAt?: Prisma.SortOrder
   endedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  status?: Prisma.SortOrder
   elapsedMs?: Prisma.SortOrder
-  completedCount?: Prisma.SortOrder
   characterFound?: Prisma.CharacterFoundOrderByRelationAggregateInput
   scene?: Prisma.SceneOrderByWithRelationInput
 }
@@ -255,8 +251,8 @@ export type TimerWhereUniqueInput = Prisma.AtLeast<{
   sceneId?: Prisma.IntFilter<"Timer"> | number
   startedAt?: Prisma.DateTimeFilter<"Timer"> | Date | string
   endedAt?: Prisma.DateTimeNullableFilter<"Timer"> | Date | string | null
+  status?: Prisma.EnumStatusFilter<"Timer"> | $Enums.Status
   elapsedMs?: Prisma.IntFilter<"Timer"> | number
-  completedCount?: Prisma.IntFilter<"Timer"> | number
   characterFound?: Prisma.CharacterFoundListRelationFilter
   scene?: Prisma.XOR<Prisma.SceneScalarRelationFilter, Prisma.SceneWhereInput>
 }, "id">
@@ -266,8 +262,8 @@ export type TimerOrderByWithAggregationInput = {
   sceneId?: Prisma.SortOrder
   startedAt?: Prisma.SortOrder
   endedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  status?: Prisma.SortOrder
   elapsedMs?: Prisma.SortOrder
-  completedCount?: Prisma.SortOrder
   _count?: Prisma.TimerCountOrderByAggregateInput
   _avg?: Prisma.TimerAvgOrderByAggregateInput
   _max?: Prisma.TimerMaxOrderByAggregateInput
@@ -283,16 +279,16 @@ export type TimerScalarWhereWithAggregatesInput = {
   sceneId?: Prisma.IntWithAggregatesFilter<"Timer"> | number
   startedAt?: Prisma.DateTimeWithAggregatesFilter<"Timer"> | Date | string
   endedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Timer"> | Date | string | null
+  status?: Prisma.EnumStatusWithAggregatesFilter<"Timer"> | $Enums.Status
   elapsedMs?: Prisma.IntWithAggregatesFilter<"Timer"> | number
-  completedCount?: Prisma.IntWithAggregatesFilter<"Timer"> | number
 }
 
 export type TimerCreateInput = {
   id?: string
   startedAt: Date | string
   endedAt?: Date | string | null
+  status?: $Enums.Status
   elapsedMs?: number
-  completedCount?: number
   characterFound?: Prisma.CharacterFoundCreateNestedManyWithoutTimerInput
   scene: Prisma.SceneCreateNestedOneWithoutTimerInput
 }
@@ -302,8 +298,8 @@ export type TimerUncheckedCreateInput = {
   sceneId: number
   startedAt: Date | string
   endedAt?: Date | string | null
+  status?: $Enums.Status
   elapsedMs?: number
-  completedCount?: number
   characterFound?: Prisma.CharacterFoundUncheckedCreateNestedManyWithoutTimerInput
 }
 
@@ -311,8 +307,8 @@ export type TimerUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   elapsedMs?: Prisma.IntFieldUpdateOperationsInput | number
-  completedCount?: Prisma.IntFieldUpdateOperationsInput | number
   characterFound?: Prisma.CharacterFoundUpdateManyWithoutTimerNestedInput
   scene?: Prisma.SceneUpdateOneRequiredWithoutTimerNestedInput
 }
@@ -322,8 +318,8 @@ export type TimerUncheckedUpdateInput = {
   sceneId?: Prisma.IntFieldUpdateOperationsInput | number
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   elapsedMs?: Prisma.IntFieldUpdateOperationsInput | number
-  completedCount?: Prisma.IntFieldUpdateOperationsInput | number
   characterFound?: Prisma.CharacterFoundUncheckedUpdateManyWithoutTimerNestedInput
 }
 
@@ -332,16 +328,16 @@ export type TimerCreateManyInput = {
   sceneId: number
   startedAt: Date | string
   endedAt?: Date | string | null
+  status?: $Enums.Status
   elapsedMs?: number
-  completedCount?: number
 }
 
 export type TimerUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   elapsedMs?: Prisma.IntFieldUpdateOperationsInput | number
-  completedCount?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type TimerUncheckedUpdateManyInput = {
@@ -349,8 +345,8 @@ export type TimerUncheckedUpdateManyInput = {
   sceneId?: Prisma.IntFieldUpdateOperationsInput | number
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   elapsedMs?: Prisma.IntFieldUpdateOperationsInput | number
-  completedCount?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type TimerListRelationFilter = {
@@ -368,14 +364,13 @@ export type TimerCountOrderByAggregateInput = {
   sceneId?: Prisma.SortOrder
   startedAt?: Prisma.SortOrder
   endedAt?: Prisma.SortOrder
+  status?: Prisma.SortOrder
   elapsedMs?: Prisma.SortOrder
-  completedCount?: Prisma.SortOrder
 }
 
 export type TimerAvgOrderByAggregateInput = {
   sceneId?: Prisma.SortOrder
   elapsedMs?: Prisma.SortOrder
-  completedCount?: Prisma.SortOrder
 }
 
 export type TimerMaxOrderByAggregateInput = {
@@ -383,8 +378,8 @@ export type TimerMaxOrderByAggregateInput = {
   sceneId?: Prisma.SortOrder
   startedAt?: Prisma.SortOrder
   endedAt?: Prisma.SortOrder
+  status?: Prisma.SortOrder
   elapsedMs?: Prisma.SortOrder
-  completedCount?: Prisma.SortOrder
 }
 
 export type TimerMinOrderByAggregateInput = {
@@ -392,14 +387,13 @@ export type TimerMinOrderByAggregateInput = {
   sceneId?: Prisma.SortOrder
   startedAt?: Prisma.SortOrder
   endedAt?: Prisma.SortOrder
+  status?: Prisma.SortOrder
   elapsedMs?: Prisma.SortOrder
-  completedCount?: Prisma.SortOrder
 }
 
 export type TimerSumOrderByAggregateInput = {
   sceneId?: Prisma.SortOrder
   elapsedMs?: Prisma.SortOrder
-  completedCount?: Prisma.SortOrder
 }
 
 export type TimerScalarRelationFilter = {
@@ -457,6 +451,10 @@ export type NullableDateTimeFieldUpdateOperationsInput = {
   set?: Date | string | null
 }
 
+export type EnumStatusFieldUpdateOperationsInput = {
+  set?: $Enums.Status
+}
+
 export type TimerCreateNestedOneWithoutCharacterFoundInput = {
   create?: Prisma.XOR<Prisma.TimerCreateWithoutCharacterFoundInput, Prisma.TimerUncheckedCreateWithoutCharacterFoundInput>
   connectOrCreate?: Prisma.TimerCreateOrConnectWithoutCharacterFoundInput
@@ -475,8 +473,8 @@ export type TimerCreateWithoutSceneInput = {
   id?: string
   startedAt: Date | string
   endedAt?: Date | string | null
+  status?: $Enums.Status
   elapsedMs?: number
-  completedCount?: number
   characterFound?: Prisma.CharacterFoundCreateNestedManyWithoutTimerInput
 }
 
@@ -484,8 +482,8 @@ export type TimerUncheckedCreateWithoutSceneInput = {
   id?: string
   startedAt: Date | string
   endedAt?: Date | string | null
+  status?: $Enums.Status
   elapsedMs?: number
-  completedCount?: number
   characterFound?: Prisma.CharacterFoundUncheckedCreateNestedManyWithoutTimerInput
 }
 
@@ -523,16 +521,16 @@ export type TimerScalarWhereInput = {
   sceneId?: Prisma.IntFilter<"Timer"> | number
   startedAt?: Prisma.DateTimeFilter<"Timer"> | Date | string
   endedAt?: Prisma.DateTimeNullableFilter<"Timer"> | Date | string | null
+  status?: Prisma.EnumStatusFilter<"Timer"> | $Enums.Status
   elapsedMs?: Prisma.IntFilter<"Timer"> | number
-  completedCount?: Prisma.IntFilter<"Timer"> | number
 }
 
 export type TimerCreateWithoutCharacterFoundInput = {
   id?: string
   startedAt: Date | string
   endedAt?: Date | string | null
+  status?: $Enums.Status
   elapsedMs?: number
-  completedCount?: number
   scene: Prisma.SceneCreateNestedOneWithoutTimerInput
 }
 
@@ -541,8 +539,8 @@ export type TimerUncheckedCreateWithoutCharacterFoundInput = {
   sceneId: number
   startedAt: Date | string
   endedAt?: Date | string | null
+  status?: $Enums.Status
   elapsedMs?: number
-  completedCount?: number
 }
 
 export type TimerCreateOrConnectWithoutCharacterFoundInput = {
@@ -565,8 +563,8 @@ export type TimerUpdateWithoutCharacterFoundInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   elapsedMs?: Prisma.IntFieldUpdateOperationsInput | number
-  completedCount?: Prisma.IntFieldUpdateOperationsInput | number
   scene?: Prisma.SceneUpdateOneRequiredWithoutTimerNestedInput
 }
 
@@ -575,24 +573,24 @@ export type TimerUncheckedUpdateWithoutCharacterFoundInput = {
   sceneId?: Prisma.IntFieldUpdateOperationsInput | number
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   elapsedMs?: Prisma.IntFieldUpdateOperationsInput | number
-  completedCount?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type TimerCreateManySceneInput = {
   id?: string
   startedAt: Date | string
   endedAt?: Date | string | null
+  status?: $Enums.Status
   elapsedMs?: number
-  completedCount?: number
 }
 
 export type TimerUpdateWithoutSceneInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   elapsedMs?: Prisma.IntFieldUpdateOperationsInput | number
-  completedCount?: Prisma.IntFieldUpdateOperationsInput | number
   characterFound?: Prisma.CharacterFoundUpdateManyWithoutTimerNestedInput
 }
 
@@ -600,8 +598,8 @@ export type TimerUncheckedUpdateWithoutSceneInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   elapsedMs?: Prisma.IntFieldUpdateOperationsInput | number
-  completedCount?: Prisma.IntFieldUpdateOperationsInput | number
   characterFound?: Prisma.CharacterFoundUncheckedUpdateManyWithoutTimerNestedInput
 }
 
@@ -609,8 +607,8 @@ export type TimerUncheckedUpdateManyWithoutSceneInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   startedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.EnumStatusFieldUpdateOperationsInput | $Enums.Status
   elapsedMs?: Prisma.IntFieldUpdateOperationsInput | number
-  completedCount?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 
@@ -649,8 +647,8 @@ export type TimerSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   sceneId?: boolean
   startedAt?: boolean
   endedAt?: boolean
+  status?: boolean
   elapsedMs?: boolean
-  completedCount?: boolean
   characterFound?: boolean | Prisma.Timer$characterFoundArgs<ExtArgs>
   scene?: boolean | Prisma.SceneDefaultArgs<ExtArgs>
   _count?: boolean | Prisma.TimerCountOutputTypeDefaultArgs<ExtArgs>
@@ -661,8 +659,8 @@ export type TimerSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   sceneId?: boolean
   startedAt?: boolean
   endedAt?: boolean
+  status?: boolean
   elapsedMs?: boolean
-  completedCount?: boolean
   scene?: boolean | Prisma.SceneDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["timer"]>
 
@@ -671,8 +669,8 @@ export type TimerSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   sceneId?: boolean
   startedAt?: boolean
   endedAt?: boolean
+  status?: boolean
   elapsedMs?: boolean
-  completedCount?: boolean
   scene?: boolean | Prisma.SceneDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["timer"]>
 
@@ -681,11 +679,11 @@ export type TimerSelectScalar = {
   sceneId?: boolean
   startedAt?: boolean
   endedAt?: boolean
+  status?: boolean
   elapsedMs?: boolean
-  completedCount?: boolean
 }
 
-export type TimerOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "sceneId" | "startedAt" | "endedAt" | "elapsedMs" | "completedCount", ExtArgs["result"]["timer"]>
+export type TimerOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "sceneId" | "startedAt" | "endedAt" | "status" | "elapsedMs", ExtArgs["result"]["timer"]>
 export type TimerInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   characterFound?: boolean | Prisma.Timer$characterFoundArgs<ExtArgs>
   scene?: boolean | Prisma.SceneDefaultArgs<ExtArgs>
@@ -709,8 +707,8 @@ export type $TimerPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     sceneId: number
     startedAt: Date
     endedAt: Date | null
+    status: $Enums.Status
     elapsedMs: number
-    completedCount: number
   }, ExtArgs["result"]["timer"]>
   composites: {}
 }
@@ -1140,8 +1138,8 @@ export interface TimerFieldRefs {
   readonly sceneId: Prisma.FieldRef<"Timer", 'Int'>
   readonly startedAt: Prisma.FieldRef<"Timer", 'DateTime'>
   readonly endedAt: Prisma.FieldRef<"Timer", 'DateTime'>
+  readonly status: Prisma.FieldRef<"Timer", 'Status'>
   readonly elapsedMs: Prisma.FieldRef<"Timer", 'Int'>
-  readonly completedCount: Prisma.FieldRef<"Timer", 'Int'>
 }
     
 

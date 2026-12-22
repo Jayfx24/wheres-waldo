@@ -1,7 +1,7 @@
 .base {
     position: absolute;
     border: 1px solid;
-    bottom: 10%;
+    top: 5%;
     right: 0;
     /* width: 100px; */
     opacity: 0;
@@ -9,6 +9,11 @@
     transition: transform 300ms ease-in-out, opacity 300ms;
     z-index: 99;
     pointer-events: none;
+    border-color: transparent;
+    box-shadow: var(--elevations--shadow-md);
+    background-color: inherit;
+    background-color: wheat;
+
 }
 
 .visible {
@@ -17,7 +22,8 @@
     pointer-events: auto;
 }
 
-.info {}
+.info {
+}
 
 .success {}
 

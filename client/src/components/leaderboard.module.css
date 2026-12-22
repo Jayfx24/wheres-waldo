@@ -1,0 +1,9 @@
+.base {
+    width: min(100%, 800px);
+    margin-inline: auto;
+    box-shadow: var(--elevations--shadow-xxl);
+}
+
+.table {
+    width: 100%;
+}

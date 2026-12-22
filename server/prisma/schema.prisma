@@ -12,12 +12,19 @@ datasource db {
   provider = "postgresql"
 }
 
+
+enum Status {
+  ACTIVE
+  COMPLETED
+  EXPIRED
+}
 model Scene {
   id     Int    @id @default(autoincrement())
   imgUrl String @unique
   title  String @unique
 
   character Character[]
+  leaderboard Leaderboard[]
   timer    Timer[]
 }
 
@@ -40,9 +47,8 @@ model Timer {
   sceneId   Int
   startedAt DateTime 
   endedAt   DateTime?
+  status  Status @default(ACTIVE) 
   elapsedMs Int @default(0)
-  completedCount  Int @default(0) //remove
-
   characterFound  CharacterFound[]
   scene     Scene     @relation(fields: [sceneId], references: [id])
 
@@ -61,5 +67,20 @@ model CharacterFound {
   character     Character     @relation(fields: [characterId], references: [id])
 
   @@unique([timerId,characterId])
+
+}
+
+
+model Leaderboard{
+  id        String    @id @default(uuid())
+  sceneId   Int
+  elapsedMs Int
+  username  String
+  completedAt DateTime @default(now())
+
+  scene     Scene     @relation(fields: [sceneId], references: [id])
+
+  @@unique([sceneId,username])
+
 
 }

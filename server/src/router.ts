@@ -4,12 +4,17 @@ import {
   getScene,
   validateCoordinate,
   gameOver,
+  leaderboard,
+  postLeaderboard
 } from "./controller.ts";
-import { CharacterCoordinates } from "@waldo/shared";
+import { CharacterCoordinates, CreateLeaderboard } from "@waldo/shared";
 import { validate } from "./validate.ts";
 const router = Router();
 
 router.get("/scenes", getScenes);
+router.get("/scenes/:id/leaderboard", leaderboard);
+router.post("/scenes/:timerId/leaderboard",validate(CreateLeaderboard),
+   postLeaderboard);
 router.get("/scenes/:id", getScene);
 router.post(
   "/scenes/:id/game/:characterId",

@@ -54,7 +54,8 @@ export const ModelName = {
   Scene: 'Scene',
   Character: 'Character',
   Timer: 'Timer',
-  CharacterFound: 'CharacterFound'
+  CharacterFound: 'CharacterFound',
+  Leaderboard: 'Leaderboard'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -99,8 +100,8 @@ export const TimerScalarFieldEnum = {
   sceneId: 'sceneId',
   startedAt: 'startedAt',
   endedAt: 'endedAt',
-  elapsedMs: 'elapsedMs',
-  completedCount: 'completedCount'
+  status: 'status',
+  elapsedMs: 'elapsedMs'
 } as const
 
 export type TimerScalarFieldEnum = (typeof TimerScalarFieldEnum)[keyof typeof TimerScalarFieldEnum]
@@ -114,6 +115,17 @@ export const CharacterFoundScalarFieldEnum = {
 } as const
 
 export type CharacterFoundScalarFieldEnum = (typeof CharacterFoundScalarFieldEnum)[keyof typeof CharacterFoundScalarFieldEnum]
+
+
+export const LeaderboardScalarFieldEnum = {
+  id: 'id',
+  sceneId: 'sceneId',
+  elapsedMs: 'elapsedMs',
+  username: 'username',
+  completedAt: 'completedAt'
+} as const
+
+export type LeaderboardScalarFieldEnum = (typeof LeaderboardScalarFieldEnum)[keyof typeof LeaderboardScalarFieldEnum]
 
 
 export const SortOrder = {

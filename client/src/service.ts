@@ -1,12 +1,15 @@
-import type {
+import {
+ type ApiResponse,
   // ApiResponse,
-  CharacterCoordinatesPayload,
-  CharacterPayload,
-  EndGamePayload,
-  ScenePayload,
-  SceneWithCharacterAndTimerPayload,
-  SceneWithCharacterPayload,
-  TimerPayload,
+  type CharacterCoordinatesPayload,
+  type CharacterPayload,
+  type CreateLeaderboardPayload,
+  type EndGamePayload,
+  type LeaderboardPayload,
+  type ScenePayload,
+  type SceneWithCharacterAndTimerPayload,
+  type SceneWithCharacterPayload,
+  type TimerPayload,
 } from "@waldo/shared";
 import axios from "axios";
 
@@ -46,6 +49,24 @@ const gameOver = async (
   return data.data;
 };
 
+const getLeaderboard = async (sceneId: ScenePayload["id"]) => {
+  const { data } = await axios.get<ApiResponse<LeaderboardPayload[]>>(`/api/scenes/${sceneId}/leaderboard`);
+  return data.data;
+};
 
+const postLeaderboard = async (
+  timerId: TimerPayload["id"],
+  payload: CreateLeaderboardPayload,
+) => {
+  const { data } = await axios.post(`/api/leaderboard/${timerId}`, payload);
+  return data.data;
+};
 
-export const service = { confirmSelection, getScenes, getScene, gameOver };
+export const service = {
+  confirmSelection,
+  getScenes,
+  getScene,
+  getLeaderboard,
+  postLeaderboard,
+  gameOver,
+};

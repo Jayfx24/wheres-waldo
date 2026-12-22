@@ -3,7 +3,9 @@ import { gameService } from "./service.js";
 import type {
   ApiResponse,
   CharacterCoordinatesPayload,
+  CreateLeaderboardPayload,
   EndGamePayload,
+  LeaderboardPayload,
   ScenePayload,
   SceneWithCharacterPayload,
   TimerPayload,
@@ -78,9 +80,9 @@ export async function validateCoordinate(req: Request, res: Response) {
 
   const { timerId, ...body } = req.body as CharacterCoordinatesPayload;
   const coordinates = await gameService.getCoordinates(characterId);
-  
-  await gameService.characterAlreadyExists({characterId,timerId}) // throws if already exist
-  
+
+  await gameService.characterAlreadyExists({ characterId, timerId }); // throws if already exist
+
   if (!coordinates) throw new NotFoundError("Character coordinates not found");
   const isRange = inRange(coordinates, body);
 
@@ -108,7 +110,7 @@ export async function validateCoordinate(req: Request, res: Response) {
   return res.json(data);
 }
 
-export async function gameOver(req: Request, res: Response<EndGamePayload>) {
+export async function gameOver(req: Request, res: Response<ApiResponse<EndGamePayload>>) {
   const id = Number(req.params.id);
   const timerId = req.params.timerId as TimerPayload["id"];
 
@@ -122,9 +124,9 @@ export async function gameOver(req: Request, res: Response<EndGamePayload>) {
   const timer = await gameService.getTimer(timerId); // TODO: add status to timer and check if not completed
 
   if (!timer) throw new NotFoundError("Timer not found");
-  if (timer.endedAt || timer.elapsedMs) throw new CustomError("Timer completed already",409,'ALREADY_EXISTS')
+  if (timer.endedAt || timer.elapsedMs)
+    throw new CustomError("Timer completed already", 409, "ALREADY_EXISTS");
 
- 
   const [tCount, SCount] = await Promise.all([
     gameService.timerFoundCount(timerId),
     gameService.sceneCharactersCount(id),
@@ -151,4 +153,35 @@ export async function gameOver(req: Request, res: Response<EndGamePayload>) {
       timer,
     });
   }
+}
+
+export async function leaderboard(
+  req: Request,
+  res: Response<ApiResponse<LeaderboardPayload[]>>,
+) {
+  const sceneId = Number(req.params.id);
+
+  const leaderboard = await gameService.getLeaderboard(sceneId);
+
+  if (!leaderboard) throw new NotFoundError("Leaderboard not found");
+  return sendSuccess(res, leaderboard);
+}
+
+export async function postLeaderboard(
+  req: Request<{ timerId: TimerPayload["id"] }, {}, CreateLeaderboardPayload>,
+  res: Response<ApiResponse<LeaderboardPayload>>,
+) {
+  const timer = await gameService.getTimer(req.params.timerId);
+  if (!timer ) throw new NotFoundError("Session not found");
+  if (timer.status !== "COMPLETED") throw new CustomError("Session not completed",403,"PENDING_SESSION");
+
+  const payload = {
+    sceneId: timer.sceneId,
+    elapsedMs: timer.elapsedMs,
+    username: req.body.username,
+  };
+
+  const data = await gameService.postLeaderboard(payload);
+
+  return sendSuccess(res, data);
 }

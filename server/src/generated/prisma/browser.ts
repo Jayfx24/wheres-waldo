@@ -37,3 +37,8 @@ export type Timer = Prisma.TimerModel
  * 
  */
 export type CharacterFound = Prisma.CharacterFoundModel
+/**
+ * Model Leaderboard
+ * 
+ */
+export type Leaderboard = Prisma.LeaderboardModel

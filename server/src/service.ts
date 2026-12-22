@@ -1,6 +1,8 @@
 import type {
   CharacterPayload,
+  CreateLeaderboardServerPayload,
   EndTimerPayload,
+  LeaderboardPayload,
   ScenePayload,
   SceneWithCharacterPayload,
   TimerPayload,
@@ -121,10 +123,26 @@ const sceneCharactersCount = async (sceneId: ScenePayload["id"]) => {
   return await prisma.character.count({ where: { sceneId } });
 };
 
+const getLeaderboard = async (sceneId: ScenePayload["id"]) => {
+  return await prisma.leaderboard.findMany({
+    where: {
+      sceneId,
+    },
+  });
+};
+
+// leader board
+const postLeaderboard = async (data:CreateLeaderboardServerPayload) => {
+  return await prisma.leaderboard.create({
+    data,
+  });
+};
 export const gameService = {
   getScene,
   getScenes,
   getCoordinates,
+  getLeaderboard,
+  postLeaderboard,
   getTimer,
   startTimer,
   endTimer,

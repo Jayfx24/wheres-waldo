@@ -77,8 +77,8 @@ function App() {
         <Header />
         <main>
           <Outlet />
-        </main>
         <Toast toast={toast} visible={visible} />
+        </main>
       </ToastProvider>
     </GameContext>
   );

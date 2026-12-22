@@ -6,15 +6,20 @@
 }
 
 
+.utils{
+    /* To prevent dom shift when targeting element are active */
+    /* height: 10px;  */
+}
+
 .utils > *, .marker{
     z-index: 3;
 }
 
 .scene {
-    width: 100%;
+    width: 1200px;
+    max-width: 100%;
     height: 100%;
     object-fit: contain;
-    max-width: 1000px;
 }
 
 .sceneWrapper {

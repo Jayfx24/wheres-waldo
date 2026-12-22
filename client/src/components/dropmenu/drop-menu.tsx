@@ -18,7 +18,7 @@ export function DropMenu({ positioning, onConfirm }: DropMenuProps) {
         top: positioning.y,
       }}
     >
-      <span>Select your char</span>
+      
       <ul id="characters">
         {characters.map((x) => {
           

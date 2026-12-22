@@ -11,16 +11,34 @@
 
 .scene {
     position: relative;
-
+    
 }
 
+
+.scene:hover .title {
+    background-color: coral;
+}
+
+
+.scene:hover {
+transform: translateY(-2px) ;
+    transition: transform 200ms ease-in;
+}
 .title {
     padding: 0.25rem;
-    border: 1px solid;
+    /* border: 1px solid; */
+    box-shadow: var(--elevations--shadow-sm);
+    padding: 0.5rem;
+    /* font-size: 1.25rem; */
+    display: flex;
+    justify-content: center;
+    border-radius: 4px;
+
 }
 
 .img {
     object-fit: cover;
+    border-radius: 8px;
     /* max-width: 300px; */
 }
 
