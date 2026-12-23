@@ -1,9 +1,9 @@
-import { useLoaderData, useLocation } from "react-router";
+import { useLoaderData } from "react-router";
 import styles from "./display.module.css";
 import { useEffect, useRef, useState } from "react";
 import { DropMenu } from "../../components/dropmenu/drop-menu";
 import { useGame } from "../../context/GameProvider";
-import { MapPin } from "lucide-react";
+
 import type { CharacterPayload } from "@waldo/shared";
 import { service } from "../../service";
 import { useToast } from "../../components/toast/ToastProvider";
@@ -11,13 +11,13 @@ import type { sceneLoader } from "../../loader";
 import { formatMsToMinutesAndSeconds } from "../../utils";
 import clsx from "clsx";
 import { Leaderboard } from "../../components/leaderboard";
-
+import celebrateLogo from "../../assets/Celebration-rafiki.svg"
 // BUG: Upon refresh it loses data in useLocation
 export function Display() {
   const [rect, setRect] = useState<DOMRect | null>(null);
   const [circleCoordinate, setCircleCoordinate] = useState({ x: 0, y: 0 });
   const [dropMenuCoordinate, setDropMenuCoordinate] = useState({ x: 0, y: 0 });
-  const [markerCoordinate, setMarkerCoordinate] = useState({ x: 0, y: 0 });
+ 
   const [visibility, setVisibility] = useState(false);
   const [serverElapsed, setServerElapsed] = useState(0);
 
@@ -36,7 +36,7 @@ export function Display() {
   } = useGame();
   const {scene, leaderboard} = useLoaderData<typeof sceneLoader>();
 
-  const location = useLocation();
+ 
   const parentRef = useRef<HTMLDivElement | null>(null);
   const sceneRef = useRef<HTMLImageElement | null>(null);
   const circleRef = useRef<HTMLDivElement | null>(null);
@@ -113,7 +113,7 @@ export function Display() {
     const dropMenuX = sceneOffsetX + circleWidth / 2;
     const dropMenuY = sceneOffsetY + circleWidth / 5;
 
-    setMarkerCoordinate({ x: sceneOffsetX, y: sceneOffsetY });
+    // setMarkerCoordinate({ x: sceneOffsetX, y: sceneOffsetY });
     setCircleCoordinate({ x: circleX, y: circleY });
 
     const border = parseFloat(circleStyle.borderWidth);
@@ -159,14 +159,15 @@ export function Display() {
         {
           id: characterId,
           coordinate: {
-            xCor: markerCoordinate.x,
-            yCor: markerCoordinate.y,
+            xCor: circleCoordinate.x,
+            yCor: circleCoordinate.y,
           },
         },
       ]);
 
       const character = characters.find((c) => c.id === characterId);
       showToast(`${character?.name} spotted successfully`, "success");
+      
       return;
     }
 
@@ -174,13 +175,15 @@ export function Display() {
     return showToast(`wrong selection`, "error");
   };
 
-  const handleSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
+  const handleSubmit = async(e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     const formData = new FormData(e.currentTarget);
-    const data = formData.entries();
+    const username = formData.get("username") as string;
 
-    console.log(...data);
+    console.log(username);
+    if (!username )return
+const data = await service.postLeaderboard(scene.timer.id,{username } )
   };
 
   const boundingBox = () => {
@@ -229,31 +232,33 @@ export function Display() {
 
             if (selected) {
               return (
-                <span
+                <div
                   key={c.id}
                   // id={c.id}
+                  className={clsx(styles.circle,styles.success)}
                   style={{
                     position: "absolute",
                     left: selected.coordinate.xCor,
                     top: selected.coordinate.yCor,
                   }}
                 >
-                  <MapPin size={16} fill="green" />
-                </span>
+                  {/* <MapPin size={16} fill="green" /> */}
+                </div>
               );
             }
 
-            return <MapPin key={c.id} className="" />;
+            return <div key={c.id} className="" ></div>;
           })}
         </div>
-        <dialog ref={dialogRef}>
+        <dialog ref={dialogRef} className={styles.dialog}>
           {/* get finial score from server */}
-          <span>
+          <img src={celebrateLogo} alt="" />
+          <h2 className={styles.sub}>
             Your time score is {formatMsToMinutesAndSeconds(serverElapsed)}{" "}
-          </span>
+          </h2>
 
-          <form onSubmit={handleSubmit}>
-            <div className="form-group">
+          <form onSubmit={handleSubmit} className="flex flex-y gap-4">
+            <div className="flex flex-y gap-4">
               <label htmlFor="username">Your desired name</label>
               <input
                 type="text"
@@ -261,7 +266,7 @@ export function Display() {
                 placeholder="Save your time-score with your name"
               />
             </div>
-            <button type="submit">Save</button>
+            <button type="submit" className={styles.dialogBtn}>Save</button>
           </form>
         </dialog>
       <Leaderboard data={leaderboard}/>

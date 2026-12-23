@@ -142,6 +142,7 @@ export async function gameOver(req: Request, res: Response<ApiResponse<EndGamePa
       id: timerId,
       endedAt,
       elapsedMs,
+      status: "COMPLETED"
     });
     return sendSuccess(res, {
       gameOver: true,
@@ -173,6 +174,7 @@ export async function postLeaderboard(
 ) {
   const timer = await gameService.getTimer(req.params.timerId);
   if (!timer ) throw new NotFoundError("Session not found");
+  console.log({timer})
   if (timer.status !== "COMPLETED") throw new CustomError("Session not completed",403,"PENDING_SESSION");
 
   const payload = {

@@ -25,7 +25,7 @@ export function DropMenu({ positioning, onConfirm }: DropMenuProps) {
           return (
              (
               <li value="" key={x.id} >
-                <button onClick={() => onConfirm(x.id)} disabled={selectedMap.has(x.id)}>{x.name}</button>
+                <button className={styles.btn} onClick={() => onConfirm(x.id)} disabled={selectedMap.has(x.id)}>{x.name}</button>
               </li>
             )
           );

@@ -6,8 +6,8 @@ import styles from "./leaderboard.module.css"
 export function Leaderboard({data}: {data: LeaderboardPayload[]}) {
   const sort = data.sort((a, b) => b.elapsedMs - a.elapsedMs);
   return (
-    <div className={clsx("flex flex-y a-center gap-4 px-4 py-4",styles.base)}>
-      <h2>Leaderboard</h2>
+    <div className={clsx("flex flex-y a-center gap-4 ",styles.base)}>
+      <h2 className={styles.title}> Leaderboard</h2>
 
       <table className={styles.table}>
         <caption>Top 5 scores for this scene</caption>
@@ -22,9 +22,9 @@ export function Leaderboard({data}: {data: LeaderboardPayload[]}) {
         <tbody>
           {sort.map((l, index) => (
             <tr key={l.id}>
-              <td>{index}</td>
+              <td>{index + 1}</td>
               <td>{l.username}</td>
-              <td>{formatMsToMinutesAndSeconds(l.elapsedMs)}</td>
+              <td>{formatMsToMinutesAndSeconds(l.elapsedMs) + " mins"}</td>
               <td>{new Date(l.completedAt).toLocaleDateString()}</td>
             </tr>
           ))}

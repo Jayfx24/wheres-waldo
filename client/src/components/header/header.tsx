@@ -2,6 +2,7 @@ import clsx from "clsx";
 import { useGame } from "../../context/GameProvider";
 import styles from "./header.module.css";
 import { Timer } from "../timer/timer";
+import logo from "../../assets/waldo-logo.webp"
 
 export function Header() {
   const { isActive, characters, selectedCharacters, timer } = useGame();
@@ -9,7 +10,7 @@ export function Header() {
 
   return (
     <header className="container flex a-center btw py-4 ">
-      <div>Logo</div>
+      <img src={logo} alt="waldo" className={styles.logo} />
       {isActive && (
         <div className="flex a-center gap-4">
           <div className="flex a-center gap-3">

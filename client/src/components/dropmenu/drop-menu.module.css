@@ -4,9 +4,27 @@
     min-height: 100px;
     /* background-color: red; */
     background: white;
+    z-index: 3;
     
 }
 
 button{
     width: 100%;
 }
+
+.btn {
+    /* background-color: var(--color-background);
+    color: var(--color-muted-text);
+    border-color: var(--color-border) */
+}
+
+.btn:not(:disabled):hover{
+    background-color: var(--color-hover);
+    color: var(--color-on-primary)
+}
+
+.btn:disabled{
+ cursor:not-allowed;
+}
+
+

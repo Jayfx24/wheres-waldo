@@ -2,25 +2,55 @@
     --pos-x: 0;
     --pos-y: 0;
     /* Effect styles */
---elevations--shadow-sm:  0px 1px 4px rgba(12, 12, 13, 0.05);
---elevations--shadow-md:  0px 2px 4px rgba(12, 12, 13, 0.05), 0px 4px 6px rgba(12, 12, 13, 0.1);
---elevations--shadow-lg:  0px 4px 4px rgba(12, 12, 13, 0.05), 0px 12px 16px rgba(12, 12, 13, 0.08);
---elevations--shadow-xl:  0px 4px 4px rgba(12, 12, 13, 0.05), 0px 16px 32px rgba(12, 12, 13, 0.1);
---elevations--shadow-xxl:  0px 4px 4px rgba(12, 12, 13, 0.05), 0px 24px 50.599998474121094px rgba(12, 12, 13, 0.19);
---elevations--inner-shadow: inset 0px 4px 4px rgba(0, 0, 0, 0.25);
+    --elevations--shadow-sm: 0px 1px 4px rgba(12, 12, 13, 0.05);
+    --elevations--shadow-md: 0px 2px 4px rgba(12, 12, 13, 0.05), 0px 4px 6px rgba(12, 12, 13, 0.1);
+    --elevations--shadow-lg: 0px 4px 4px rgba(12, 12, 13, 0.05), 0px 12px 16px rgba(12, 12, 13, 0.08);
+    --elevations--shadow-xl: 0px 4px 4px rgba(12, 12, 13, 0.05), 0px 16px 32px rgba(12, 12, 13, 0.1);
+    --elevations--shadow-xxl: 0px 4px 4px rgba(12, 12, 13, 0.05), 0px 24px 50.599998474121094px rgba(12, 12, 13, 0.19);
+    --elevations--inner-shadow: inset 0px 4px 4px rgba(0, 0, 0, 0.25);
+
+    --accent: #860906;
+    --secondary: #A79D96;
+    --text-clr: #8BA9B1;
+    --surface: #085B98;
+    --bg: #000504;
+
+     --color-background: #F1FAFF;
+  --color-surface: #FFFFFF;
+  --color-border: #BBD8F5;
+  --color-text: #00172F;
+  --color-muted-text: #00355D;
+  --color-primary: #246AA5;
+  --color-on-primary: #FFFFFF;
+  --color-hover: #105083;
+  --color-active: #00355D;
+  --color-focus: #3E85C5;
 }
 
-body{
+body {
     position: relative;
-    overflow-x:hidden
+    overflow-x: hidden;
+    background-color: var(--color-background);
+    color: var(--color-text);
 }
 
 li {
     list-style: none;
 }
+
+button{
+    /* padding: 0.75rem 1.5rem; */
+    font-size: 1rem;
+    position: relative;
+    cursor: pointer;
+}
+
+
+
 .flex {
     display: flex
 }
+
 .a-center {
     align-items: center;
 }
@@ -90,8 +120,8 @@ li {
 /*  */
 
 .avatar {
-    width:30px;
-    height:30px;
+    width: 50px;
+    height: 50px;
     border-radius: 50%;
     object-fit: cover;
 }

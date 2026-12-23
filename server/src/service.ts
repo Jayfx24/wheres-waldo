@@ -54,14 +54,14 @@ const startTimer = async (sceneId: ScenePayload["id"]) => {
   });
 };
 
-const endTimer = async ({ id, elapsedMs, endedAt }: EndTimerPayload) => {
+const endTimer = async ({ id, elapsedMs, endedAt, status }: EndTimerPayload) => {
   return await prisma.timer.update({
     where: {
       id,
     },
     data: {
       elapsedMs,
-      endedAt,
+      endedAt,status
     },
   });
 };

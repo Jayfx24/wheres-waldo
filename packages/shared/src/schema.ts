@@ -26,6 +26,7 @@ export const EndTimer = Timer.pick({
   id: true,
   endedAt: true,
   elapsedMs: true,
+  status: true
 });
 export type EndTimerPayload = z.infer<typeof EndTimer>;
 

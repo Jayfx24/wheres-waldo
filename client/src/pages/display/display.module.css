@@ -12,7 +12,7 @@
 }
 
 .utils > *, .marker{
-    z-index: 3;
+    z-index: 2;
 }
 
 .scene {
@@ -28,6 +28,7 @@
     display: flex;
     justify-content: center;
     position: relative;
+    padding: 1rem;
 
 }
 
@@ -42,6 +43,31 @@
     border: 5px solid red;
     border-radius: 50%;
 
+}
+
+.success {
+    border-color: #7FFF00;
+}
+
+
+/* dialog */
+
+.dialog{
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+    padding: 2rem ;
+    border-radius: 8px;
+    box-shadow: var(--elevations--shadow-lg);
+    border-color: transparent;
+}
+
+.dialogBtn{
+    background-color: var(--color-background);
+}
+
+.dialogBtn:hover{
+    background-color: var(--color-active);
+    color: var(--color-on-primary)
 }
 
 @media (max-width:480px) {

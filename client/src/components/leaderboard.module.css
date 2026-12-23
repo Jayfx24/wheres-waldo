@@ -1,9 +1,24 @@
 .base {
     width: min(100%, 800px);
     margin-inline: auto;
-    box-shadow: var(--elevations--shadow-xxl);
+    padding: 2rem;
+    /* box-shadow: var(--elevations--shadow-xxl); */
 }
 
 .table {
     width: 100%;
+    border-collapse: collapse;
+}
+.title{
+color: var(--color-primary)
+}
+.table th{
+    text-align: start;
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+    text-transform: capitalize;
+}
+
+.table caption{
+    color: var(--color-muted-text)
 }

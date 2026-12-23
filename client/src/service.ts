@@ -58,7 +58,7 @@ const postLeaderboard = async (
   timerId: TimerPayload["id"],
   payload: CreateLeaderboardPayload,
 ) => {
-  const { data } = await axios.post(`/api/leaderboard/${timerId}`, payload);
+  const { data } = await axios.post<ApiResponse<LeaderboardPayload>>(`/api/leaderboard/${timerId}`, payload);
   return data.data;
 };
 

@@ -14,15 +14,18 @@
     
 }
 
-
+.title {
+    color:var(--color-on-primary);
+    background-color: var(--color-primary)
+}
 .scene:hover .title {
-    background-color: coral;
+    background-color: var(--color-active)
 }
 
 
 .scene:hover {
-transform: translateY(-2px) ;
-    transition: transform 200ms ease-in;
+/* transform: translateY(-2px) ;
+    transition: transform 200ms ease-in; */
 }
 .title {
     padding: 0.25rem;

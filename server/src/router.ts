@@ -13,7 +13,7 @@ const router = Router();
 
 router.get("/scenes", getScenes);
 router.get("/scenes/:id/leaderboard", leaderboard);
-router.post("/scenes/:timerId/leaderboard",validate(CreateLeaderboard),
+router.post("/leaderboard/:timerId",validate(CreateLeaderboard),
    postLeaderboard);
 router.get("/scenes/:id", getScene);
 router.post(
