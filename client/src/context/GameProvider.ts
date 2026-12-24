@@ -1,5 +1,5 @@
 import { createContext, useContext } from "react";
-import type { CharacterProps, SelectedCharactersProps } from "../types";
+import type { SelectedCharactersProps } from "../types";
 import type { CharacterPayload } from "@waldo/shared";
 
 export type GameContextProps = {

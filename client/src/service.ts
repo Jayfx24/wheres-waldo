@@ -8,7 +8,7 @@ import {
   type LeaderboardPayload,
   type ScenePayload,
   type SceneWithCharacterAndTimerPayload,
-  type SceneWithCharacterPayload,
+
   type TimerPayload,
 } from "@waldo/shared";
 import axios from "axios";

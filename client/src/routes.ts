@@ -1,4 +1,4 @@
-import { createBrowserRouter, type LoaderFunctionArgs } from "react-router";
+import { createBrowserRouter } from "react-router";
 import App from "./App";
 import { Dashboard } from "./pages/dashboard/dashboard";
 import { Display } from "./pages/display/display";

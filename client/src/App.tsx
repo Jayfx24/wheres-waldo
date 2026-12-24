@@ -1,13 +1,13 @@
-import { Outlet, useLocation, useRouteLoaderData } from "react-router";
+import { Outlet, useLocation } from "react-router";
 import "./App.css";
 import { useEffect, useState } from "react";
-import type { CharacterProps, SelectedCharactersProps } from "./types";
+import type {  SelectedCharactersProps } from "./types";
 import { GameContext } from "./context/GameProvider";
 import { Header } from "./components/header/header";
 import { ToastProvider } from "./components/toast/ToastProvider";
 import type {
   CharacterPayload,
-  SceneWithCharacterPayload,
+
 } from "@waldo/shared";
 import { Toast } from "./components/toast/toast";
 import type { ToastData } from "./components/toast/type";

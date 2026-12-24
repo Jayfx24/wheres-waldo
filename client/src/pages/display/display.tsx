@@ -1,4 +1,4 @@
-import { Link, useLoaderData, useNavigate, useRevalidator } from "react-router";
+import {  useLoaderData, useNavigate } from "react-router";
 import styles from "./display.module.css";
 import { useEffect, useRef, useState } from "react";
 import { DropMenu } from "../../components/dropmenu/drop-menu";
@@ -46,7 +46,7 @@ export function Display() {
   const selectedMarker = new Map(selectedCharacters.map((c) => [c.id, c]));
   const dialogRef = useRef<HTMLDialogElement>(null);
   const { showToast } = useToast();
-  const revalidator = useRevalidator();
+ 
   const navigate = useNavigate();
   // console.log({ scene });
 
