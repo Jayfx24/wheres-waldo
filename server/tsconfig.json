@@ -20,7 +20,7 @@
     // Stricter Typechecking Options
     "noUncheckedIndexedAccess": true,
     "exactOptionalPropertyTypes": true,
-    "esModuleInterop": true,
+    // "esModuleInterop": true,
     "ignoreDeprecations": "6.0",
     // Style Options
     // "noImplicitReturns": true,
