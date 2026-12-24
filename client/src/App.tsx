@@ -24,6 +24,11 @@ function App() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
+    const handleActive = () => setIsActive(location.pathname.startsWith("/play"));
+
+    handleActive()
+  });
+  useEffect(() => {
     if (!toast) return;
 
     const on = () => {
@@ -50,13 +55,21 @@ function App() {
       icon,
     });
   }
-  useEffect(() => {
-    const handleActive = () => {
-      setIsActive(location.pathname.startsWith("/play"));
-    };
 
-    handleActive();
-  }, [location.pathname]);
+  const handleRestart = () => {
+    setIsActive(false);
+    setCharacters([]);
+    setSelectedCharacters([]);
+    setTimer(0);
+    setIsGameOver(false);
+  };
+  // useEffect(() => {
+  //   const handleActive = () => {
+  //     setIsActive(location.pathname.startsWith("/play"));
+  //   };
+
+  //   handleActive();
+  // }, [location.pathname]);
 
   return (
     <GameContext
@@ -71,13 +84,14 @@ function App() {
         timer,
         setIsGameOver,
         isGameOver,
+        handleRestart,
       }}
     >
       <ToastProvider value={{ showToast }}>
         <Header />
         <main>
           <Outlet />
-        <Toast toast={toast} visible={visible} />
+          <Toast toast={toast} visible={visible} />
         </main>
       </ToastProvider>
     </GameContext>

@@ -25,13 +25,14 @@ describe("Game API integration tests", () => {
       prisma.scene.deleteMany(),
     ]);
 
-    await seed(); //seed
+    await seed(); 
   });
 
   it("POST scenes/:id/:characterId with valid payload but incorrect coordinates", async () => {
     const scene = await prisma.scene.findFirstOrThrow();
     const character = await prisma.character.findFirstOrThrow();
     const timer = await gameService.startTimer(scene.id);
+   
     const timerId = timer.id;
     const res = await request(app)
       .post(`/scenes/${scene.id}/game/${character.id}`)
@@ -41,6 +42,8 @@ describe("Game API integration tests", () => {
         radius: 0,
         timerId,
       });
+
+      
 
     expect(res.status).toBe(200);
     expect(res.body).toMatchObject({
@@ -105,7 +108,7 @@ describe("Game API integration tests", () => {
         .get(`/scenes/${scene.id}`)
         .expect(200);
       const startData = startRes.body;
-      console.log({ startData });
+      
       const timerId = startData.data.timer.id;
 
       // first char
@@ -124,7 +127,7 @@ describe("Game API integration tests", () => {
         .send({});
 
       const finalData: EndGamePayload = finalRes.body.data;
-      console.log({ finalData });
+      
       expect(finalData.gameOver).toBe(true);
     });
 
@@ -145,7 +148,7 @@ describe("Game API integration tests", () => {
         .expect(200);
       const startData = startRes.body.data;
 
-      console.log({ startData });
+      
 
       const timerId = startData.timer.id;
 
@@ -163,7 +166,7 @@ describe("Game API integration tests", () => {
         .send({});
 
       const finalData: EndGamePayload = finalRes.body.data;
-      console.log({ finalData });
+      
       expect(finalData.gameOver).toBe(false);
     });
 
@@ -185,8 +188,7 @@ describe("Game API integration tests", () => {
       const startData = startRes.body.data;
 
       const timerId = startData.timer.id;
-
-     
+      
       const payload = {
         xCor: character.xCor,
         yCor: character.yCor,

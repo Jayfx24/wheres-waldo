@@ -1,25 +1,27 @@
-import { useLoaderData } from "react-router";
+import { Link, useLoaderData, useNavigate, useRevalidator } from "react-router";
 import styles from "./display.module.css";
 import { useEffect, useRef, useState } from "react";
 import { DropMenu } from "../../components/dropmenu/drop-menu";
 import { useGame } from "../../context/GameProvider";
 
-import type { CharacterPayload } from "@waldo/shared";
+import type { CharacterPayload, LeaderboardPayload } from "@waldo/shared";
 import { service } from "../../service";
 import { useToast } from "../../components/toast/ToastProvider";
 import type { sceneLoader } from "../../loader";
 import { formatMsToMinutesAndSeconds } from "../../utils";
 import clsx from "clsx";
 import { Leaderboard } from "../../components/leaderboard";
-import celebrateLogo from "../../assets/Celebration-rafiki.svg"
+import celebrateLogo from "../../assets/Celebration-rafiki.svg";
 // BUG: Upon refresh it loses data in useLocation
 export function Display() {
   const [rect, setRect] = useState<DOMRect | null>(null);
   const [circleCoordinate, setCircleCoordinate] = useState({ x: 0, y: 0 });
   const [dropMenuCoordinate, setDropMenuCoordinate] = useState({ x: 0, y: 0 });
- 
+  const [leaderboard, setLeaderboard] = useState<LeaderboardPayload[]>([]);
   const [visibility, setVisibility] = useState(false);
   const [serverElapsed, setServerElapsed] = useState(0);
+  const [isCompleted, setIsCompleted] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
 
   const [normalizedCoordinate, setNormalizedCoordinates] = useState({
     normalizedX: 0,
@@ -33,28 +35,32 @@ export function Display() {
     setTimer,
     setCharacters,
     setIsGameOver,
+    handleRestart,
+    setIsActive
   } = useGame();
-  const {scene, leaderboard} = useLoaderData<typeof sceneLoader>();
+  const { scene } = useLoaderData<typeof sceneLoader>();
 
- 
   const parentRef = useRef<HTMLDivElement | null>(null);
   const sceneRef = useRef<HTMLImageElement | null>(null);
   const circleRef = useRef<HTMLDivElement | null>(null);
   const selectedMarker = new Map(selectedCharacters.map((c) => [c.id, c]));
   const dialogRef = useRef<HTMLDialogElement>(null);
   const { showToast } = useToast();
-
+  const revalidator = useRevalidator();
+  const navigate = useNavigate();
   // console.log({ scene });
 
   const openDialog = () => dialogRef && dialogRef.current?.showModal();
   const closeDialog = () => dialogRef && dialogRef.current?.close();
 
   useEffect(() => {
+    
     const start = performance.now();
     // const elapsedTime = Date.now() - new Date(scene.timer.startedAt).getTime(); //TODO: serverNow
 
+    setIsActive(true)
     setTimer(start);
-  }, [setTimer]);
+  }, [setTimer,setIsActive]);
 
   useEffect(() => {
     setCharacters(scene.character);
@@ -78,6 +84,13 @@ export function Display() {
 
     verifyGameOver();
   }, [setIsGameOver, setServerElapsed, scene, isComplete]);
+
+  // useEffect(()=>{
+  //   const load = async ()=>{
+  //     const leaderboard = await service.getLeaderboard(scene.id) ?? [];
+  //     setSceneLeaderboard(lea)
+  //   }
+  // },[scene])
   const handleCoordinate = (e: React.PointerEvent<HTMLImageElement>) => {
     console.log(rect);
 
@@ -167,7 +180,7 @@ export function Display() {
 
       const character = characters.find((c) => c.id === characterId);
       showToast(`${character?.name} spotted successfully`, "success");
-      
+
       return;
     }
 
@@ -175,15 +188,27 @@ export function Display() {
     return showToast(`wrong selection`, "error");
   };
 
-  const handleSubmit = async(e: React.SubmitEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
 
+    setIsLoading(true);
     const formData = new FormData(e.currentTarget);
     const username = formData.get("username") as string;
 
     console.log(username);
-    if (!username )return
-const data = await service.postLeaderboard(scene.timer.id,{username } )
+    if (!username) return;
+
+    const leaderboard = await service.postLeaderboard(scene.timer.id, {
+      username,
+    });
+
+    console.log({ leaderboard });
+
+    if (leaderboard) {
+      setIsCompleted(true);
+      setLeaderboard(leaderboard);
+      setIsLoading(true);
+    }
   };
 
   const boundingBox = () => {
@@ -235,7 +260,7 @@ const data = await service.postLeaderboard(scene.timer.id,{username } )
                 <div
                   key={c.id}
                   // id={c.id}
-                  className={clsx(styles.circle,styles.success)}
+                  className={clsx(styles.circle, styles.success)}
                   style={{
                     position: "absolute",
                     left: selected.coordinate.xCor,
@@ -247,29 +272,45 @@ const data = await service.postLeaderboard(scene.timer.id,{username } )
               );
             }
 
-            return <div key={c.id} className="" ></div>;
+            return <div key={c.id} className=""></div>;
           })}
         </div>
         <dialog ref={dialogRef} className={styles.dialog}>
           {/* get finial score from server */}
-          <img src={celebrateLogo} alt="" />
-          <h2 className={styles.sub}>
-            Your time score is {formatMsToMinutesAndSeconds(serverElapsed)}{" "}
-          </h2>
+          {!isCompleted ? (
+            <>
+              <img src={celebrateLogo} alt="" />
+              <h2 className={styles.sub}>
+                Your time score is{" "}
+                {formatMsToMinutesAndSeconds(serverElapsed)}{" "}
+              </h2>
 
-          <form onSubmit={handleSubmit} className="flex flex-y gap-4">
-            <div className="flex flex-y gap-4">
-              <label htmlFor="username">Your desired name</label>
-              <input
-                type="text"
-                name="username"
-                placeholder="Save your time-score with your name"
-              />
-            </div>
-            <button type="submit" className={styles.dialogBtn}>Save</button>
-          </form>
+              <form onSubmit={handleSubmit} className="flex flex-y gap-4">
+                <div className="flex flex-y gap-4">
+                  <label htmlFor="username">Your desired name</label>
+                  <input
+                    type="text"
+                    name="username"
+                    placeholder="Save your time-score with your name"
+                  />
+                </div>
+                <button type="submit" className={styles.dialogBtn}>
+                  {isLoading ? "Loading..." : "Save"}
+                </button>
+              </form>
+            </>
+          ) : (
+            <>
+              <Leaderboard data={leaderboard} />
+              <div className="flex btw gap-3 a-center">
+                <button onClick={() =>  {navigate("/"); handleRestart(); closeDialog()}}>Home</button>
+                <button onClick={() => window.location.reload()}>
+                  Restart
+                </button>
+              </div>
+            </>
+          )}
         </dialog>
-      <Leaderboard data={leaderboard}/>
       </div>
     </section>
   );

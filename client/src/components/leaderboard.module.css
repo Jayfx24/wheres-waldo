@@ -10,7 +10,7 @@
     border-collapse: collapse;
 }
 .title{
-color: var(--color-primary)
+/* color: var(--color-primary) */
 }
 .table th{
     text-align: start;
@@ -19,6 +19,9 @@ color: var(--color-primary)
     text-transform: capitalize;
 }
 
+th,td{
+    padding:0.25rem 1rem;
+}
 .table caption{
     color: var(--color-muted-text)
 }

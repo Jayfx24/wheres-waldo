@@ -5,7 +5,7 @@ import { Timer } from "../timer/timer";
 import logo from "../../assets/waldo-logo.webp"
 
 export function Header() {
-  const { isActive, characters, selectedCharacters, timer } = useGame();
+  const {  characters, selectedCharacters, isActive } = useGame();
   const selectedMap = new Map(selectedCharacters.map((c) => [c.id, c]));
 
   return (

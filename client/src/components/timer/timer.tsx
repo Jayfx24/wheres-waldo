@@ -5,7 +5,7 @@ import { formatMsToMinutesAndSeconds } from "../../utils";
 // TODO: MOVE TO UTILS
 
 export function Timer() {
-  const { timer, isGameOver } = useGame();
+  const { timer, isGameOver} = useGame();
 
   const [elapsed, setElapsed] = useState(0);
 

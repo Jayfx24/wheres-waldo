@@ -26,6 +26,7 @@ export const router = createBrowserRouter([
             path: ":id",
             Component: Display,
             loader: sceneLoader,
+            shouldRevalidate: () => false,
           },
         ],
       },
