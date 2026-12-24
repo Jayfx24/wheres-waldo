@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "test": "vitest",
-    "dev": "tsx src/App.ts",
+    "dev": "tsx src/app.ts",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
     "build": "tsc",
@@ -27,7 +27,7 @@
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
     "@types/jest": "^30.0.0",
-    "@types/node": "^24.19.5",
+    "@types/node": "^24.19.2",
     "@types/pg": "^8.23.1",
     "@types/supertest": "^7.2.1",
     "@typescript/native": "npm:typescript@^7.0.2",
@@ -37,7 +37,6 @@
     "supertest": "^7.3.2",
     "ts-jest": "^29.4.15",
     "tsx": "^4.23.16",
-    "typescript": "^7.1.2",
     "vitest": "^5.1.2"
   }
 }
