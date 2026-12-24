@@ -5,14 +5,14 @@
   "type": "module",
   "exports": {
     ".": {
-      "types": "./src/index.d.ts",
-      "import": "./src/index.js"
+      "types": "./dist/src/index.d.ts",
+      "import": "./dist/src/index.js"
     },
     "./package.json": "./package.json"
   },
-  "main": "./src/index.js",
-  "types": "./src/index.d.ts",
-  "scripts": {
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+   "scripts": {
     "build": "tsc -p tsconfig.json"
   },
   "dependencies": {
@@ -23,3 +23,4 @@
     "typescript": "npm:@typescript/typescript6@^6.0.2"
   }
 }
+
