@@ -8,7 +8,7 @@ import {
   type LeaderboardPayload,
   type ScenePayload,
   type SceneWithCharacterAndTimerPayload,
-  type SceneWithCharacterPayload,
+
   type TimerPayload,
 } from "@waldo/shared";
 import axios from "axios";
@@ -58,8 +58,8 @@ const postLeaderboard = async (
   timerId: TimerPayload["id"],
   payload: CreateLeaderboardPayload,
 ) => {
-  const { data } = await axios.post<ApiResponse<LeaderboardPayload>>(`/api/leaderboard/${timerId}`, payload);
-  return data.data;
+  const { data } = await axios.post<ApiResponse<LeaderboardPayload[]>>(`/api/leaderboard/${timerId}`, payload);
+  return data.data  ?? [];
 };
 
 export const service = {

@@ -1,5 +1,5 @@
 import { Link, useLoaderData } from "react-router";
-import type { sceneProps } from "../../types";
+
 import styles from "./dashboard.module.css";
 import clsx from "clsx";
 import type { ScenePayload } from "@waldo/shared";

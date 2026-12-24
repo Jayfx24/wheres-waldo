@@ -1,13 +1,13 @@
-import { Outlet, useLocation, useRouteLoaderData } from "react-router";
+import { Outlet, useLocation } from "react-router";
 import "./App.css";
 import { useEffect, useState } from "react";
-import type { CharacterProps, SelectedCharactersProps } from "./types";
+import type {  SelectedCharactersProps } from "./types";
 import { GameContext } from "./context/GameProvider";
 import { Header } from "./components/header/header";
 import { ToastProvider } from "./components/toast/ToastProvider";
 import type {
   CharacterPayload,
-  SceneWithCharacterPayload,
+
 } from "@waldo/shared";
 import { Toast } from "./components/toast/toast";
 import type { ToastData } from "./components/toast/type";
@@ -23,6 +23,11 @@ function App() {
   const [toast, setToast] = useState<ToastData | null>(null);
   const [visible, setVisible] = useState(false);
 
+  useEffect(() => {
+    const handleActive = () => setIsActive(location.pathname.startsWith("/play"));
+
+    handleActive()
+  });
   useEffect(() => {
     if (!toast) return;
 
@@ -50,13 +55,21 @@ function App() {
       icon,
     });
   }
-  useEffect(() => {
-    const handleActive = () => {
-      setIsActive(location.pathname.startsWith("/play"));
-    };
 
-    handleActive();
-  }, [location.pathname]);
+  const handleRestart = () => {
+    setIsActive(false);
+    setCharacters([]);
+    setSelectedCharacters([]);
+    setTimer(0);
+    setIsGameOver(false);
+  };
+  // useEffect(() => {
+  //   const handleActive = () => {
+  //     setIsActive(location.pathname.startsWith("/play"));
+  //   };
+
+  //   handleActive();
+  // }, [location.pathname]);
 
   return (
     <GameContext
@@ -71,13 +84,14 @@ function App() {
         timer,
         setIsGameOver,
         isGameOver,
+        handleRestart,
       }}
     >
       <ToastProvider value={{ showToast }}>
         <Header />
         <main>
           <Outlet />
-        <Toast toast={toast} visible={visible} />
+          <Toast toast={toast} visible={visible} />
         </main>
       </ToastProvider>
     </GameContext>

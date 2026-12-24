@@ -2,13 +2,12 @@ import type {
   CharacterPayload,
   CreateLeaderboardServerPayload,
   EndTimerPayload,
-  LeaderboardPayload,
+  // LeaderboardPayload,
   ScenePayload,
   SceneWithCharacterPayload,
   TimerPayload,
 } from "@waldo/shared";
 import { prisma } from "./lib/prisma.ts";
-import { CustomError } from "./Error.ts";
 
 const getScenes = async () => {
   return await prisma.scene.findMany();
@@ -54,14 +53,20 @@ const startTimer = async (sceneId: ScenePayload["id"]) => {
   });
 };
 
-const endTimer = async ({ id, elapsedMs, endedAt, status }: EndTimerPayload) => {
+const endTimer = async ({
+  id,
+  elapsedMs,
+  endedAt,
+  status,
+}: EndTimerPayload) => {
   return await prisma.timer.update({
     where: {
       id,
     },
     data: {
       elapsedMs,
-      endedAt,status
+      endedAt,
+      status,
     },
   });
 };
@@ -73,7 +78,7 @@ const getTimer = async (id: TimerPayload["id"]) => {
     },
   });
 };
-const found = async ({
+const addTimer = async ({
   characterId,
   timerId,
 }: {
@@ -82,8 +87,6 @@ const found = async ({
 }) => {
   // prisma transcation to check if it exists
   await prisma.$transaction(async (tx) => {
-    await characterAlreadyExists({ characterId, timerId });
-
     await tx.characterFound.create({ data: { timerId, characterId } });
   });
 };
@@ -95,7 +98,7 @@ const characterAlreadyExists = async ({
   characterId: CharacterPayload["id"];
   timerId: TimerPayload["id"];
 }) => {
-  const existing = await prisma.characterFound.findUnique({
+  return await prisma.characterFound.findUnique({
     where: {
       timerId_characterId: {
         timerId,
@@ -103,13 +106,6 @@ const characterAlreadyExists = async ({
       },
     },
   });
-  if (existing) {
-    throw new CustomError(
-      "timerId and characterId already exists for this scene",
-      409,
-      "ALREADY_EXISTS",
-    );
-  }
 };
 
 const timerFoundCount = async (timerId: TimerPayload["id"]) => {
@@ -128,13 +124,23 @@ const getLeaderboard = async (sceneId: ScenePayload["id"]) => {
     where: {
       sceneId,
     },
+    orderBy: {
+      elapsedMs: "asc",
+    },
   });
 };
 
 // leader board
-const postLeaderboard = async (data:CreateLeaderboardServerPayload) => {
-  return await prisma.leaderboard.create({
-    data,
+const postLeaderboard = async (data: CreateLeaderboardServerPayload) => {
+  return await prisma.$transaction(async (tx) => {
+    const l = await tx.leaderboard.create({ data });
+    return await tx.leaderboard.findMany({
+      where: { sceneId: l.sceneId },
+      orderBy: {
+        elapsedMs: "asc",
+      },
+      take: 5,
+    });
   });
 };
 export const gameService = {
@@ -146,7 +152,7 @@ export const gameService = {
   getTimer,
   startTimer,
   endTimer,
-  found,
+  addTimer,
   characterAlreadyExists,
   timerFoundCount,
   timerFound,

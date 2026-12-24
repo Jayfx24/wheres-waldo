@@ -49,13 +49,7 @@ async function main() {
   });
 
 
-  // Fetch all users with their posts
-  //   const allUsers = await prisma.user.findMany({
-  //     include: {
-  //       posts: true,
-  //     },
-  //   });
-  //   console.log("All users:", JSON.stringify(allUsers, null, 2));
+
 }
 
 export async function seed (){
@@ -69,3 +63,6 @@ export async function seed (){
       process.exit(1);
     });
 }
+
+
+// await seed()

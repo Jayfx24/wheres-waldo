@@ -1,5 +1,5 @@
 import { createContext, useContext } from "react";
-import type { CharacterProps, SelectedCharactersProps } from "../types";
+import type { SelectedCharactersProps } from "../types";
 import type { CharacterPayload } from "@waldo/shared";
 
 export type GameContextProps = {
@@ -15,6 +15,7 @@ export type GameContextProps = {
   timer: number;
   setIsGameOver: (value: boolean) => void;
   isGameOver: boolean
+  handleRestart: () => void
 
   // setSeconds: (value: number) => void;
   // setMinutes: (value: number) => void;
@@ -31,7 +32,8 @@ export const GameContext = createContext<GameContextProps | null>({
   setTimer: () => {},
   timer: 0,
   setIsGameOver: () => {},
-  isGameOver: false
+  isGameOver: false,
+  handleRestart: () => {},
 });
 
 export function useGame() {

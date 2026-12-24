@@ -11,7 +11,7 @@ import type {
   TimerPayload,
 } from "@waldo/shared";
 import { inRange } from "./lib/utils.ts";
-import { prisma } from "./lib/prisma.ts";
+;
 import { CustomError, NotFoundError } from "./Error.ts";
 
 function sendSuccess<T>(res: Response<ApiResponse<T>>, data: T, status = 200) {
@@ -81,18 +81,25 @@ export async function validateCoordinate(req: Request, res: Response) {
   const { timerId, ...body } = req.body as CharacterCoordinatesPayload;
   const coordinates = await gameService.getCoordinates(characterId);
 
-  await gameService.characterAlreadyExists({ characterId, timerId }); // throws if already exist
-
+  const existing = await gameService.characterAlreadyExists({ characterId, timerId }); // throws if already exist
+  if (existing?.foundAt) {
+    
+      throw new CustomError(
+        "timerId and characterId already exists for this scene",
+        409,
+        "ALREADY_EXISTS",
+      );
+    }
   if (!coordinates) throw new NotFoundError("Character coordinates not found");
   const isRange = inRange(coordinates, body);
 
   if (isRange) {
-    await gameService.found({ characterId, timerId });
-    console.log({ characterId, timerId });
+    await gameService.addTimer({ characterId, timerId });
+ 
     // throws if existing
   }
 
-  console.log({ isRange, coordinates, characterId });
+  
 
   const data = isRange
     ? {
@@ -127,12 +134,13 @@ export async function gameOver(req: Request, res: Response<ApiResponse<EndGamePa
   if (timer.endedAt || timer.elapsedMs)
     throw new CustomError("Timer completed already", 409, "ALREADY_EXISTS");
 
+  // confirm completion
   const [tCount, SCount] = await Promise.all([
     gameService.timerFoundCount(timerId),
     gameService.sceneCharactersCount(id),
   ]);
 
-  console.log({ tCount, SCount });
+  
   if (tCount === SCount) {
     // end timer
 
@@ -170,11 +178,11 @@ export async function leaderboard(
 
 export async function postLeaderboard(
   req: Request<{ timerId: TimerPayload["id"] }, {}, CreateLeaderboardPayload>,
-  res: Response<ApiResponse<LeaderboardPayload>>,
+  res: Response<ApiResponse<LeaderboardPayload[]>>,
 ) {
   const timer = await gameService.getTimer(req.params.timerId);
   if (!timer ) throw new NotFoundError("Session not found");
-  console.log({timer})
+ 
   if (timer.status !== "COMPLETED") throw new CustomError("Session not completed",403,"PENDING_SESSION");
 
   const payload = {
@@ -184,6 +192,7 @@ export async function postLeaderboard(
   };
 
   const data = await gameService.postLeaderboard(payload);
+  // const await gameService.getLeaderboard(timer.sceneId)
 
   return sendSuccess(res, data);
 }
