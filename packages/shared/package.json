@@ -5,15 +5,15 @@
   "type": "module",
   "exports": {
     ".": {
-      "types": "./dist/src/index.d.ts",
-      "import": "./dist/src/index.js"
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js"
     },
     "./package.json": "./package.json"
   },
-  "main": "./dist/src/index.js",
-  "types": "./dist/src/index.d.ts",
-   "scripts": {
-    "build": "tsc -p tsconfig.json"
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "scripts": {
+    "build": "tsc"
   },
   "dependencies": {
     "zod": "^4.6.7"
