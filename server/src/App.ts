@@ -20,3 +20,5 @@ app.listen(3000, (err) => {
 });
 
 app.use(errorHandler)
+
+export default app
