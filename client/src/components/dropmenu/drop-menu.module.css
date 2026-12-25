@@ -16,6 +16,7 @@ button{
     /* background-color: var(--color-background);
     color: var(--color-muted-text);
     border-color: var(--color-border) */
+    text-transform: capitalize;
 }
 
 .btn:not(:disabled):hover{

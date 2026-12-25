@@ -32,7 +32,7 @@ export function Header() {
                       className={clsx(selected && styles.selectedImg, "avatar")}
                     />
                   </div>
-                  <span>{avatar.name}</span>
+                  <span className={styles.name}>{avatar.name}</span>
                 </div>
               );
             })}

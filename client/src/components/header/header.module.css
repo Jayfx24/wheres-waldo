@@ -23,3 +23,7 @@
 .logo{
     width: 120px;
 }
+
+.name {
+    text-transform: capitalize;
+}
